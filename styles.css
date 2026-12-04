@@ -42,6 +42,20 @@ a:hover { color: var(--green); }
   white-space: nowrap;
 }
 .wordmark span { color: var(--green); }
+.wordmark .umlaut {
+  position: relative;
+  color: inherit;
+}
+.wordmark .umlaut .dots {
+  position: absolute;
+  top: -.34em;
+  left: .02em;
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  font-size: .68em;
+  line-height: 1;
+  letter-spacing: .04em;
+}
 .hero {
   margin: clamp(110px, 12vh, 145px) auto 0;
   text-align: center;
