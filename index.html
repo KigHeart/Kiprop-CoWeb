@@ -3,65 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kiprop &amp; company</title>
-  <meta name="description" content="Kiprop &amp; company.">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Kiprop & Company — independent engineering, research and venture creation.">
+  <meta property="og:title" content="Kiprop & Company">
+  <meta property="og:description" content="Engineering. Research. Ventures.">
+  <meta property="og:type" content="website">
+  <title>Kiprop & Company</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="page" id="top">
+    <header class="header">
+      <a class="wordmark" href="#top" aria-label="Kiprop and Company home">Kipr<span>o</span>p &amp; c<span>o</span>mpany</a>
+      <nav aria-label="Main navigation">
+        <a href="#company">COMPANY</a>
+        <a href="#work">WORK</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </header>
 
-  <header class="bar">
-    <a class="mark" href="#top" aria-label="Kiprop &amp; company">K<span class="g">&amp;</span>c</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">INDEPENDENT COMPANY · KENYA</p>
+        <h1>Engineering what is next.</h1>
+        <p class="hero-copy">We work across engineering, research and venture creation — turning difficult ideas into useful systems and new possibilities.</p>
+      </section>
 
-  <main id="top">
+      <section class="details" aria-label="Company information">
+        <div class="detail">
+          <span class="eyebrow">01 / FOCUS</span>
+          <p>Engineering<br>Research<br>New ventures</p>
+        </div>
+        <div class="detail">
+          <span class="eyebrow">02 / APPROACH</span>
+          <p>First principles.<br>Careful execution.<br>Work that holds up.</p>
+        </div>
+        <div class="detail">
+          <span class="eyebrow">03 / BASE</span>
+          <p>Kenya<br>Working across borders</p>
+        </div>
+      </section>
 
-    <section class="hero">
-      <h1 class="wordmark" aria-label="Kiprop &amp; company">
-        Kipr<span class="g">o</span>p &amp; c<span class="g">o</span>mpany
-      </h1>
-      <p class="lead">Careful work, done simply.</p>
-      <a class="link" href="#contact">Get in touch</a>
-    </section>
+      <section class="company" id="company">
+        <p class="eyebrow section-label">THE COMPANY</p>
+        <div class="company-copy">
+          <h2>Ideas deserve to become <span>real things.</span></h2>
+          <p>Kiprop &amp; Company is an independent company working at the intersection of technology, science and enterprise. We explore important problems, develop original approaches and build the systems and ventures that move ideas into the world.</p>
+        </div>
+      </section>
 
-    <section id="about" class="block">
-      <h2>About</h2>
-      <div class="copy">
-        <p>We believe good work is quiet. It is clear in purpose, honest in method and finished with care.</p>
-        <p>Kiprop &amp; company is a small team that takes on a few things at a time and does them properly.</p>
-      </div>
-    </section>
+      <section class="work" id="work">
+        <div class="work-heading">
+          <p class="eyebrow section-label">AREAS OF WORK</p>
+          <p class="work-intro">A focused practice, spanning connected disciplines.</p>
+        </div>
+        <div class="work-list">
+          <article class="work-row">
+            <span class="work-number">01</span>
+            <h3>Engineering</h3>
+            <p>Building software, computational and infrastructure systems for real-world problems.</p>
+          </article>
+          <article class="work-row">
+            <span class="work-number">02</span>
+            <h3>Research</h3>
+            <p>Exploring emerging technologies and translating research into practical directions.</p>
+          </article>
+          <article class="work-row">
+            <span class="work-number">03</span>
+            <h3>Ventures</h3>
+            <p>Discovering opportunities, shaping new propositions and building what they need to work.</p>
+          </article>
+        </div>
+      </section>
 
-    <section id="work" class="block">
-      <h2>Work</h2>
-      <ul class="list">
-        <li><span class="n">01</span><span class="t">Advisory</span><span class="d">Plain, practical guidance for decisions that matter.</span></li>
-        <li><span class="n">02</span><span class="t">Projects</span><span class="d">Scoped, delivered and handed over cleanly.</span></li>
-        <li><span class="n">03</span><span class="t">Partnerships</span><span class="d">Long-term work with people we trust.</span></li>
-      </ul>
-    </section>
+      <section class="contact" id="contact">
+        <p class="eyebrow section-label">CONTACT</p>
+        <div>
+          <h2>Have something<br>worth building?</h2>
+          <a class="contact-link" href="https://github.com/KigHeart" target="_blank" rel="noreferrer">GET IN TOUCH <span>↗</span></a>
+        </div>
+      </section>
+    </main>
 
-    <section id="contact" class="block">
-      <h2>Contact</h2>
-      <div class="copy">
-        <p><a class="link big" href="mailto:hello@example.com">hello@example.com</a></p>
-        <p class="muted">Kapsabet, Kenya</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="foot">
-    <span>&copy; <span id="y">2026</span> Kiprop &amp; company</span>
-    <a href="#top">Top</a>
-  </footer>
-
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+    <footer class="footer">
+      <a class="footer-mark" href="#top">Kipr<span>o</span>p &amp; c<span>o</span>mpany</a>
+      <span>© <span id="year">2026</span> KIPROP &amp; COMPANY</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

@@ -1,23 +1,19 @@
-# Kiprop & company
+# Kiprop & Company
 
-A single-page static site. No build step, no dependencies.
+A minimal, responsive company website built with semantic HTML, CSS and a small vanilla JavaScript enhancement.
 
-- `index.html` content
-- `styles.css` styling (black, white, one green accent)
-- `favicon.svg` icon
+## Design
+
+The site preserves the Kiprop & Company wordmark treatment: Papyrus lettering, black type, green “o” accents and a white background. Its compact structure takes cues from editorial research-company websites: a clear headline, concise company information, a short description of the work and direct contact.
 
 ## Run locally
 
-    python3 -m http.server 8000
+```sh
+python3 -m http.server 8000
+```
 
-Then open http://localhost:8000.
+Open http://localhost:8000.
 
 ## Deploy
 
-Works as-is on GitHub Pages (Settings, Pages, deploy from `main`), Netlify or Cloudflare Pages.
-
-## Edit
-
-- Email and copy placeholders live in `index.html` (search for `hello@example.com`).
-- The green accent is `--green` at the top of `styles.css`.
-- The wordmark uses Papyrus where installed (Windows, macOS) and falls back to a serif elsewhere.
+The site is static and can be deployed from the repository root using GitHub Pages or any static host. No build step, framework, backend or package manager is required.
