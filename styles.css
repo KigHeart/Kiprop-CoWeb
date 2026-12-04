@@ -53,6 +53,7 @@ a:hover { color: var(--green); }
   font-weight: 400;
   letter-spacing: .005em;
   font-variant: small-caps;
+  color: var(--green);
 }
 .info {
   width: min(100%, 878px);
