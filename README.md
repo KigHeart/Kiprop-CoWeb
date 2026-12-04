@@ -1,23 +1,35 @@
-# Kiprop & company
+# Kiprop & Company
 
-A single-page static site. No build step, no dependencies.
+A responsive, single-page website for Kiprop & Company.
 
-- `index.html` content
-- `styles.css` styling (black, white, one green accent)
-- `favicon.svg` icon
+## Stack
+
+- Semantic HTML
+- CSS (responsive layouts, no framework)
+- Small vanilla JavaScript enhancement
+- Google Fonts: Manrope and DM Mono, with system fallbacks
+
+There is no build step, package manager or application runtime.
 
 ## Run locally
 
-    python3 -m http.server 8000
+```sh
+python3 -m http.server 8000
+```
 
-Then open http://localhost:8000.
+Open http://localhost:8000.
 
 ## Deploy
 
-Works as-is on GitHub Pages (Settings, Pages, deploy from `main`), Netlify or Cloudflare Pages.
+The site is static and can be deployed directly from the repository root using GitHub Pages, Cloudflare Pages or Netlify.
 
-## Edit
+## Site structure
 
-- Email and copy placeholders live in `index.html` (search for `hello@example.com`).
-- The green accent is `--green` at the top of `styles.css`.
-- The wordmark uses Papyrus where installed (Windows, macOS) and falls back to a serif elsewhere.
+- Intro / positioning
+- Approach
+- Capabilities
+- Selected initiatives
+- Working principle
+- Contact
+
+Update the copy and project destinations in `index.html`. Visual tokens and responsive rules live in `styles.css`.
