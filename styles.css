@@ -140,27 +140,35 @@ a:hover { color: var(--green); }
   font-size: 20px;
   margin-bottom: 18px;
 }
-.technical-figure {
-  width: min(100%, 800px);
-  margin: 58px auto 0;
-  padding: 24px 24px 0;
+.engineering-concepts {
+  width: min(100%, 920px);
+  margin: 64px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
   color: var(--green);
 }
-.instrument-drawing {
+.concept { min-width: 0; }
+.concept svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 310px;
   overflow: visible;
 }
-.technical-figure figcaption {
-  margin-top: 9px;
+.concept h3 {
+  margin: 18px 0 7px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.concept p {
+  margin: 0;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 10px;
-  line-height: 1.5;
-  text-align: center;
-  letter-spacing: .025em;
+  line-height: 1.6;
 }
 .philosophy {
   width: min(100%, 690px);
@@ -212,8 +220,10 @@ a:hover { color: var(--green); }
   .statement p { text-align: left; }
   .body-copy { margin-top: 42px; }
   .body-copy p { font-size: 16px; text-align: left; }
-  .technical-figure { margin-top: 38px; padding: 12px 0 0; }
-  .technical-figure figcaption { font-size: 9px; }
+  .engineering-concepts { margin-top: 42px; grid-template-columns: 1fr; gap: 30px; }
+  .concept { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .concept svg { max-height: 170px; }
+  .concept h3 { margin-top: 12px; }
   .philosophy { margin-top: 42px; padding-left: 16px; }
   .philosophy p { font-size: 15px; }
   .footer { margin-top: 58px; font-size: 9px; }
