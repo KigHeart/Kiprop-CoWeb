@@ -1,10 +1,10 @@
 # Kiprop & Company
 
-A minimal, responsive company website built with semantic HTML, CSS and a small vanilla JavaScript enhancement.
+A minimal, single-page company website.
 
-## Design
+The site preserves the Kiprop & Company wordmark: Papyrus lettering, black type, green “o” accents and a white background. Its structure is intentionally sparse, following the compact company-page format of AMI Labs.
 
-The site preserves the Kiprop & Company wordmark treatment: Papyrus lettering, black type, green “o” accents and a white background. Its compact structure takes cues from editorial research-company websites: a clear headline, concise company information, a short description of the work and direct contact.
+The company focus is advanced machinery and infrastructure for quantum systems.
 
 ## Run locally
 
@@ -14,6 +14,4 @@ python3 -m http.server 8000
 
 Open http://localhost:8000.
 
-## Deploy
-
-The site is static and can be deployed from the repository root using GitHub Pages or any static host. No build step, framework, backend or package manager is required.
+Static HTML and CSS. No build step or framework.
