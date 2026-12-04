@@ -141,7 +141,7 @@ a.chip:hover { color: var(--green); }
   justify-content: space-between;
   gap: 18px;
   border-top: 1px solid rgba(90,75,48,.22);
-  color: #817762;
+  color: var(--green);
   font-family: var(--mono);
   font-size: 10px;
   line-height: 1.5;
