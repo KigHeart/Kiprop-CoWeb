@@ -223,7 +223,6 @@ a:hover { color: var(--green); }
   .body-copy p { font-size: 16px; text-align: left; }
   .engineering-concepts { margin-top: 42px; grid-template-columns: 1fr; gap: 30px; }
   .concept { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .concept svg { max-height: 170px; }
   .concept h3 { margin-top: 12px; }
   .philosophy { margin-top: 42px; padding-left: 16px; }
   .philosophy p { font-size: 15px; }
