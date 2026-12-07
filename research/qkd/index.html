@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5cf">
+<meta name="description" content="Topological quantum key distribution: research programme, mathematical foundations and technical questions at τQDhub.">
+<title>Topological quantum key distribution — τQDhub</title>
+<link rel="icon" href="../../favicon.svg?v=20261207b" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=20261207l">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<main class="research-shell">
+<nav class="research-nav" aria-label="Main navigation"><a href="../../">← τQDhub / Research directory</a><span>KENYA · RESEARCH PROGRAMME</span></nav>
+<header class="research-hero">
+<div class="research-kicker">06 / Communications</div>
+<h1>Topological quantum key distribution</h1>
+<p>This programme asks whether topological photonic structures can provide useful physical channels for quantum key distribution. The security of the key comes from the protocol and its proof under an explicit device model—not from topology alone.</p>
+</header>
+<div class="research-layout">
+<div class="research-main">
+<section class="research-section" id="section-1"><h2>Protocol and channel are separate layers</h2><p>Quantum key distribution combines quantum-state preparation and measurement with authenticated classical communication, parameter estimation, error correction and privacy amplification. A topological photonic channel may be investigated as a way to improve tolerance to selected forms of disorder or routing defects.</p><p>Channel robustness is not a security proof. Loss, detector behaviour, source imperfections, side channels, authentication and finite-size effects remain part of the security model. A robust path can still carry information through an insecure implementation.</p></section>
+<section class="research-section" id="section-2"><h2>BB84 and key bounds</h2><div class="research-equation"><span class="eq-label">BB84 SIGNAL STATES</span><span class="formula">|0⟩Z = |0⟩, |1⟩Z = |1⟩;  |0⟩X = (|0⟩+|1⟩)/√2, |1⟩X = (|0⟩−|1⟩)/√2</span><p>Alice prepares states in conjugate bases and Bob measures in randomly selected bases. Basis reconciliation yields sifted data for parameter estimation.</p></div><div class="research-equation"><span class="eq-label">DEVETAK–WINTER ASYMPTOTIC BOUND</span><span class="formula">r∞ ≥ H(A|E) − H(A|B)</span><p>The secret fraction is bounded by Eve's uncertainty about Alice's raw key minus Bob's remaining uncertainty, for the specified state and attack model.</p></div><div class="research-equation"><span class="eq-label">DECOY-STATE BB84 BOUND</span><span class="formula">R ≥ q[Q₁(1−h₂(e₁))−Qμ fEC h₂(Eμ)]</span><p>Q₁ and e₁ are the estimated single-photon gain and error rate; Qμ and Eμ are signal gain and overall QBER; fEC is error-correction inefficiency; q accounts for sifting.</p></div></section>
+<section class="research-section" id="section-3"><h2>System architecture</h2><ol><li>Photon source and state preparation, including decoy intensities where applicable.</li><li>Topological photonic transport device with characterised insertion loss and mode stability.</li><li>Receiver analysis optics and single-photon detectors.</li><li>Authenticated classical channel for sifting, testing and error correction.</li><li>Finite-key parameter estimation and privacy amplification.</li></ol></section>
+<section class="research-section" id="section-4"><h2>Security and experimental requirements</h2><ul><li>Specify the threat model and whether the proof is device-dependent, measurement-device-independent or device-independent.</li><li>Characterise source leakage, detector efficiency mismatch, timing effects and back-reflections.</li><li>Report finite-key bounds rather than presenting an asymptotic expression as an experimental key rate.</li><li>Measure the topological channel's impact on loss, error rate and stability against a conventional reference channel.</li><li>Authenticate all classical communication and include authentication cost in the system accounting.</li></ul><div class="research-note"><p>The research hypothesis is that a topological photonic channel may improve selected physical-channel properties. It must be tested separately from the protocol's information-theoretic security claim.</p></div></section>
+<section class="research-section research-references" id="references"><h2>Primary references</h2><ul><li><a href="https://www.nature.com/articles/s41534-021-00494-z" target="_blank" rel="noopener">Devetak–Winter key-rate analysis</a></li><li><a href="https://doi.org/10.1038/s41598-025-29144-6" target="_blank" rel="noopener">Decoy-state BB84 key-rate derivation</a></li><li><a href="https://doi.org/10.1038/s44310-024-00034-5" target="_blank" rel="noopener">Gao et al., Quantum Topological Photonics (2024)</a></li></ul></section>
+</div>
+<aside class="research-aside"><h2>ON THIS PAGE</h2><a href="#section-1">Protocol and channel are separate layers</a><a href="#section-2">BB84 and key bounds</a><a href="#section-3">System architecture</a><a href="#section-4">Security and experimental requirements</a><a href="#references">Primary references</a></aside>
+</div>
+<footer class="research-footer"><a href="../../">τQDhub</a><span>Research programme · 06 / Communications</span></footer>
+</main>
+</body>
+</html>
