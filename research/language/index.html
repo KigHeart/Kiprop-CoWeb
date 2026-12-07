@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5cf">
+<meta name="description" content="Quantum language engineering: research programme, mathematical foundations and technical questions at τQDhub.">
+<title>Quantum language engineering — τQDhub</title>
+<link rel="icon" href="../../favicon.svg?v=20261207b" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=20261207l">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<main class="research-shell">
+<nav class="research-nav" aria-label="Main navigation"><a href="../../">← τQDhub / Research directory</a><span>KENYA · RESEARCH PROGRAMME</span></nav>
+<header class="research-hero">
+<div class="research-kicker">07 / Programming</div>
+<h1>Quantum language engineering</h1>
+<p>Quantum language engineering concerns the formal languages, type systems, intermediate representations and execution runtimes needed to express quantum and anyonic protocols safely. A useful language must represent physical constraints and measurement outcomes explicitly—not merely provide familiar syntax for quantum gates.</p>
+</header>
+<div class="research-layout">
+<div class="research-main">
+<section class="research-section" id="section-1"><h2>A typed model of physical operations</h2><p>In an anyonic computation, the type of a state carries information about its topological charge and the channels permitted by fusion. A compiler should reject operations that violate charge constraints, request forbidden channels or discard measurement outcomes needed for later control.</p><p>For circuit-based systems, types can also track qubit or qudit dimensions, register ownership, measurement status, classical control dependencies and device capabilities. The language should distinguish a mathematical operation from a physically executable instruction.</p></section>
+<section class="research-section" id="section-2"><h2>Formal foundations</h2><div class="research-equation"><span class="eq-label">FUSION-CATEGORY TYPING</span><span class="formula">a ⊗ b ≅ ⊕c Nabᶜ c</span><p>The fusion product expands into allowed output charges with multiplicities Nabᶜ. This provides a basis for statically checking fusion legality.</p></div><div class="research-equation"><span class="eq-label">LÜDERS MEASUREMENT UPDATE</span><span class="formula">ρ′ = Πc ρ Πc / Tr(Πcρ)</span><p>The conditional state update depends on the observed outcome. That outcome must remain explicit data for subsequent branches and audit records.</p></div><div class="research-equation"><span class="eq-label">COMPOSITIONAL SEMANTICS</span><span class="formula">⟦P ; Q⟧ = ⟦Q⟧ ∘ ⟦P⟧,  ⟦skip⟧ = id</span><p>Sequential program composition is interpreted as function composition. A compiler should preserve this law when lowering a protocol.</p></div></section>
+<section class="research-section" id="section-3"><h2>Compiler and runtime</h2><ol><li><strong>Front end:</strong> parse a typed domain-specific language for registers, fusion, preparation, measurement and adaptive branches.</li><li><strong>Static validation:</strong> check charge conservation, dimensional consistency, legal operations and resource ownership.</li><li><strong>Intermediate representation:</strong> preserve logical operations, dependencies, measurement outcomes and proof-relevant metadata.</li><li><strong>Backend lowering:</strong> map the validated program to a device-specific schedule and control instructions.</li><li><strong>Runtime:</strong> execute, collect outcomes, perform feed-forward and retain an auditable execution trace.</li></ol></section>
+<section class="research-section" id="section-4"><h2>Verification targets</h2><p>Core properties include type safety, charge conservation, semantics-preserving compilation, explicit treatment of probabilistic outcomes, deterministic replay of classical control, and clear separation between logical correctness and hardware calibration.</p><p>For measurement-driven protocols, the runtime must preserve the order and provenance of measurements, bind each branch to the correct outcome, and ensure that recovery or correction operations are valid for the current logical state.</p></section>
+<section class="research-section research-references" id="references"><h2>Primary references</h2><ul><li><a href="https://arxiv.org/abs/2402.15332" target="_blank" rel="noopener">Gavranović et al., Categorical Deep Learning (2024)</a></li><li><a href="https://arxiv.org/abs/0802.0279" target="_blank" rel="noopener">Bonderson, Freedman & Nayak, Measurement-Only Topological Quantum Computation (2008)</a></li><li><a href="https://users.cs.duke.edu/~reif/courses/complectures/Preskill/topological.pdf" target="_blank" rel="noopener">Preskill, Lecture Notes on Topological Quantum Computation</a></li></ul></section>
+</div>
+<aside class="research-aside"><h2>ON THIS PAGE</h2><a href="#section-1">A typed model of physical operations</a><a href="#section-2">Formal foundations</a><a href="#section-3">Compiler and runtime</a><a href="#section-4">Verification targets</a><a href="#references">Primary references</a></aside>
+</div>
+<footer class="research-footer"><a href="../../">τQDhub</a><span>Research programme · 07 / Programming</span></footer>
+</main>
+</body>
+</html>
