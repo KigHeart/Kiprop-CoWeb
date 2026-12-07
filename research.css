@@ -28,3 +28,21 @@
 .research-references a{color:var(--green);text-decoration:underline;text-decoration-color:rgba(22,139,75,.35);text-underline-offset:3px}
 .research-footer{display:flex;justify-content:space-between;gap:18px;margin-top:70px;padding:20px 0;border-top:1px solid rgba(90,75,48,.22);color:var(--green);font:10px/1.5 var(--mono)}
 @media(max-width:760px){.research-layout{grid-template-columns:1fr;gap:18px}.research-aside{position:static;grid-row:1;display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0}.research-aside h2{width:100%;margin-bottom:2px}.research-aside a{margin:2px 0}.research-hero{padding-top:64px}.research-shell{padding-bottom:42px}}
+
+
+/* Research workspace extensions */
+.research-figure{margin:34px 0 46px;padding:18px 16px 12px;border-top:1px solid rgba(90,75,48,.22);border-bottom:1px solid rgba(90,75,48,.22);background:rgba(238,229,207,.36)}
+.research-figure svg{display:block;width:100%;height:auto;max-height:300px}
+.research-figure figcaption{margin:10px 0 0;color:#766d5b;font:10px/1.6 var(--mono)}
+.research-track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.research-track-grid article{padding:16px 15px;border:1px solid rgba(90,75,48,.2);background:rgba(238,229,207,.28)}
+.research-track-grid article>span{color:var(--green);font:9px/1.5 var(--mono);letter-spacing:.1em}
+.research-track-grid h3{margin:12px 0 8px}
+.research-track-grid p{margin:0;font-size:11px}
+.research-table-wrap{width:100%;overflow-x:auto;margin:18px 0}
+.research-table{width:100%;border-collapse:collapse;min-width:520px;text-align:left}
+.research-table th{padding:11px 12px;color:var(--green);font:10px/1.5 var(--mono);font-weight:400;border-bottom:1px solid rgba(90,75,48,.35)}
+.research-table td{padding:11px 12px;color:#514a3c;font-size:11px;line-height:1.65;border-bottom:1px solid rgba(90,75,48,.16);vertical-align:top}
+.research-section ol{padding-left:22px}
+.research-section ol li{padding-left:4px;margin:7px 0}
+@media(max-width:760px){.research-track-grid{grid-template-columns:1fr}.research-figure{padding:12px 8px}}
