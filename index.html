@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eee5cf">
-  <meta name="description" content="τQDhub explores topological quantum materials, measurement-only computation, entanglement, superposition and quantum learning.">
+  <meta name="description" content="τQDhub: topological quantum materials, measurement-only computation and quantum information.">
   <meta property="og:title" content="τQDhub">
   <meta property="og:description" content="Topological quantum matter, information and computation.">
   <meta property="og:type" content="website">
@@ -33,9 +33,8 @@
           <div><dt>01</dt><dd>Topological quantum materials</dd></div>
           <div><dt>02</dt><dd>Measurement-only computation</dd></div>
           <div><dt>03</dt><dd>Multipartite topological entanglement</dd></div>
-          <div><dt>04</dt><dd>Topological superposition</dd></div>
-          <div><dt>05</dt><dd>Topological quantum machine learning</dd></div>
-          <div><dt>06</dt><dd>Quantum language engineering</dd></div>
+          <div><dt>04</dt><dd>Topological quantum machine learning</dd></div>
+          <div><dt>05</dt><dd>Quantum language engineering</dd></div>
         </dl>
       </div>
       <div class="info-item">
@@ -97,18 +96,6 @@
         <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
       </button>
 
-      <button class="concept" type="button" data-topic="superposition" aria-expanded="false" aria-controls="topic-detail">
-        <svg viewBox="0 0 440 210" role="img" aria-label="Coherent superposition of multiple logical basis states">
-          <g stroke="#168b4b" stroke-width="1.6" fill="none"><path d="M44 166H400M62 174V32"/><path d="M72 166 140 96 208 166 276 65 344 166" stroke-width="2.5"/></g>
-          <g fill="#3aa66c" stroke="#0d5a31" stroke-width="1.3"><circle cx="72" cy="166" r="7"/><circle cx="140" cy="96" r="7"/><circle cx="208" cy="166" r="7"/><circle cx="276" cy="65" r="7"/><circle cx="344" cy="166" r="7"/></g>
-          <g fill="#0d5a31" font-family="Courier New,monospace" font-size="11"><text x="74" y="190">|0⟩</text><text x="132" y="83">|1⟩</text><text x="200" y="190">|2⟩</text><text x="268" y="52">|3⟩</text><text x="336" y="190">|d−1⟩</text><text x="80" y="24">COHERENT AMPLITUDES</text></g>
-        </svg>
-        <span class="card-index">04 / QUANTUM STATES</span>
-        <h3>Topological superposition</h3>
-        <p>Coherent states encoded in protected logical spaces.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
-      </button>
-
       <button class="concept" type="button" data-topic="qml" aria-expanded="false" aria-controls="topic-detail">
         <svg viewBox="0 0 440 210" role="img" aria-label="Data points mapped to a topological feature representation">
           <g fill="none" stroke="#168b4b" stroke-width="1.5"><path d="M32 160H194M44 174V30"/><path d="M70 116 104 68 148 82 168 132 125 155Z" fill="#d6eedf"/><path d="M228 102H272m-8-6 8 6-8 6"/><path d="M296 48h110v108H296z" stroke-dasharray="4 4"/><path d="M314 128 338 92 365 112 388 70"/></g>
@@ -151,71 +138,69 @@
     const topics = {
       materials: {
         index: "01 / MATERIALS",
-        title: "Materials for a room-temperature quantum architecture",
-        lead: "The materials programme is organised around function: quantum nodes, optical links, engineered interactions and—ultimately—a host for non-Abelian topological order.",
+        title: "Materials",
+        lead: "Different materials perform different functions. No single material in this list is an established room-temperature non-Abelian topological computer.",
         body: `
-          <div class="detail-columns">
-            <section><h3>Quantum nodes</h3><p><strong>Silicon carbide (SiC).</strong> Defect spins, including divacancy and silicon-vacancy-related centres, are candidates for room-temperature spin registers, local control and optical interfaces. They are not, by themselves, non-Abelian anyons.</p><p><strong>Diamond.</strong> NV centres provide a benchmark for room-temperature spin control, sensing and optical readout. They are useful as test nodes, not as a demonstrated topological computer.</p></section>
-            <section><h3>Optical and material interfaces</h3><p><strong>Hexagonal boron nitride (hBN).</strong> Defect emitters and layered integration make it interesting for optical interfaces and local sensing. A useful defect does not establish topological order.</p><p><strong>Photonic platforms.</strong> Silicon nitride waveguides, cavities and photonic crystals can connect nodes, implement interferometric operations and provide measurement channels at ambient temperature.</p></section>
-          </div>
-          <h3>Candidate topological media</h3><p>We will screen topological-insulator and quantum-spin-Hall materials, engineered superconducting interfaces, moiré and fractionalised systems, and designed spin networks for the required excitation spectrum and interaction model. Most established non-Abelian candidate phases require cryogenic conditions; none should be presented as a proven 300 K non-Abelian platform.</p>
-          <div class="research-line"><span>DESIGN REQUIREMENT</span><p>A material stack must demonstrate the required Hamiltonian, non-Abelian fusion structure, measurable charge channels and thermal stability—not merely a band inversion, edge state or long-lived defect spin.</p></div>
+          <h3>Room-temperature spin defects</h3>
+          <p><strong>Diamond NV centres:</strong> optically addressable spin defects with demonstrated room-temperature spin control and sensing.</p>
+          <p><strong>Silicon carbide:</strong> divacancy and related spin defects are studied as optically addressable spin qubits. Their coherence and optical properties depend on defect, sample and operating conditions.</p>
+          <h3>Optical interfaces</h3>
+          <p><strong>Hexagonal boron nitride:</strong> hosts optically active defects; an emitter is not evidence of topological order.</p>
+          <p><strong>Integrated photonics:</strong> waveguides, resonators and interferometers can route and measure photons. They provide interfaces, not non-Abelian matter.</p>
+          <h3>Topological phases</h3>
+          <p>Topological-insulator, quantum-Hall, fractionalised and engineered-superconductor systems are studied for topological phases. Established non-Abelian candidates have not demonstrated stable operation at 300 K.</p>
         `
       },
       tqc: {
         index: "02 / COMPUTATION",
-        title: "Measurement-only topological quantum computation",
-        lead: "The computational primitive is a controlled measurement of the total topological charge of selected excitations. We do not make physical braiding the central operation.",
+        title: "Measurement-only topological computation",
+        lead: "Measurement-only protocols implement logical operations through measurements of topological charge, without requiring quasiparticle braiding as the gate operation.",
         body: `
-          <h3>Computational substrate</h3><p>Information is encoded nonlocally in a fusion space. For Ising-type charges, the elementary rule is <span class="equation">σ × σ = 1 + ψ</span>. A pair of σ excitations can fuse through the vacuum channel or the ψ channel. A constrained collection of excitations creates a protected logical space.</p>
-          <h3>Measurement sequence</h3><p>Prepare ancillary charges; perform a joint fusion-channel measurement; use the measurement outcome to teleport or transform the encoded state; then apply classically conditioned corrections. Repeated, adaptive measurements implement the desired logical operation.</p>
-          <h3>Materials and device stack</h3><ul><li><strong>Quantum nodes:</strong> SiC or diamond defect-spin registers for room-temperature coherence and control research.</li><li><strong>Coupling:</strong> photonic cavities, waveguides, resonators and engineered spin–spin or spin–photon interactions.</li><li><strong>Measurement:</strong> parity-sensitive readout, charge/fusion-channel sensors, ancilla preparation and low-noise electronics.</li><li><strong>Topological medium:</strong> a separately verified non-Abelian phase or an engineered topological-code network that supplies the required protected logical space.</li></ul>
-          <div class="research-line"><span>CRITICAL DISTINCTION</span><p>Room-temperature defect coherence and photonic operation are plausible component-level targets. Room-temperature non-Abelian topological matter and universal measurement-only computation have not been demonstrated. Ising/Majorana measurements alone are not universal; a non-Clifford resource or a richer fusion theory and sufficient measurement set are required.</p></div>
-          <h3>Candidate fusion theories</h3><p>Ising provides a baseline for parity and fusion measurements. Fibonacci theory offers a route to universal computation in appropriate architectures. Higher-dimensional fusion theories are candidates for native qudit spaces. Each must be tested for physically realisable measurements, not only attractive algebra.</p>
+          <h3>Fusion space</h3>
+          <p>For Ising anyons, the fusion rule is <span class="equation">σ × σ = 1 + ψ</span>. The fusion outcomes define a nonlocal state space when the total charge is constrained.</p>
+          <h3>Protocol</h3>
+          <p>Prepare ancillary anyons, measure joint fusion channels, and use the outcomes to teleport or transform the encoded state. Adaptive measurements and feed-forward complete the protocol.</p>
+          <h3>Universality</h3>
+          <p>Ising-anyon braiding and the corresponding basic measurement operations do not provide universal quantum computation on their own. A non-Clifford resource or a computationally universal anyon theory and measurement set is required.</p>
+          <p>Room-temperature defect-spin control is not equivalent to room-temperature non-Abelian topological order. The latter has not been demonstrated.</p>
+          <p><a href="https://doi.org/10.1103/PhysRevLett.101.010501" target="_blank" rel="noopener">Bonderson, Freedman & Nayak, Physical Review Letters 101, 010501 (2008)</a>.</p>
         `
       },
       entanglement: {
         index: "03 / CORRELATIONS",
         title: "Multipartite topological entanglement",
-        lead: "We aim to create entanglement across multiple logical registers and fusion spaces, while preserving the nonlocal encoding that makes topological computation useful.",
+        lead: "This area concerns entanglement among multiple anyons or encoded registers, with states constrained by fusion rules and total topological charge.",
         body: `
-          <h3>What is being entangled?</h3><p>For ordinary qudits, a maximally entangled pair of dimension d is <span class="equation">|Φᵈ⟩ = (1/√d) Σⱼ |j⟩A |j⟩B</span>. For topological computation, the relevant states can instead be superpositions of fusion paths subject to a fixed total topological charge.</p>
-          <h3>Multipartite targets</h3><ul><li>Entanglement between multiple fusion registers and ancillary systems.</li><li>Graph- and cluster-like logical states for measurement-based processing.</li><li>GHZ-like and other multipartite states in encoded qudit spaces.</li><li>Entanglement witnesses and tomography adapted to superselection rules and fixed total charge.</li></ul>
-          <h3>How we verify it</h3><p>Use state tomography where feasible, entanglement witnesses, stabiliser or parity correlators, and logical-state fidelity. Topological entanglement entropy and modular data probe properties of the phase; they are not interchangeable with ordinary multipartite entanglement entropy.</p>
-          <div class="research-line"><span>DESIGN PRINCIPLE</span><p>Maximise useful, controllable logical entanglement—not an unqualified entropy number. The target is entanglement that remains accessible and verifiable under the joint measurements used for computation.</p></div>
-        `
-      },
-      superposition: {
-        index: "04 / QUANTUM STATES",
-        title: "Topological superposition and logical qudits",
-        lead: "A topological qudit is defined by a protected multidimensional logical space—ideally a fusion space—not simply by finding several energy levels in a material.",
-        body: `
-          <h3>Logical state</h3><p>A d-dimensional register has state <span class="equation">|ψ⟩ = Σⱼ₌₀ᵈ⁻¹ αⱼ |j⟩</span>, with Σⱼ |αⱼ|² = 1. The amplitudes encode coherent superposition. Their relative phases matter and must be preserved, controlled and measured.</p>
-          <h3>Where the dimension comes from</h3><p>In a non-Abelian theory, the dimension of the fusion space is determined by the fusion rules and the chosen total charge. We will compare d = 2, 3, 5 and 7 logical spaces, but d = 7 is a design target—not an assumed property of any candidate material.</p>
-          <h3>Measurements and coherence</h3><p>We need state preparation, basis-selective joint measurements, phase-sensitive interference, leakage detection and logical tomography. Measurement-only gates must preserve coherence in the encoded subspace except where a deliberate projection is required.</p>
-          <div class="research-line"><span>WHAT MUST BE PROVED</span><p>Demonstrate a protected d-dimensional subspace, controllable relative phases, a complete measurement set and logical coherence at the operating temperature. A seven-level defect alone does not meet this criterion.</p></div>
+          <h3>Fusion-space states</h3>
+          <p>Non-Abelian anyons can encode information in the degeneracy of their fusion space. Multi-anyon states can therefore exhibit correlations that are not local properties of individual anyons.</p>
+          <h3>Characterisation</h3>
+          <p>Relevant tools include fusion-channel measurements, state tomography, entanglement witnesses and correlation functions. Topological entanglement entropy is a separate diagnostic of long-range topological order; it is not a synonym for multipartite entanglement.</p>
+          <p><a href="https://doi.org/10.1103/PhysRevLett.96.110404" target="_blank" rel="noopener">Kitaev & Preskill, Physical Review Letters 96, 110404 (2006)</a>.</p>
         `
       },
       qml: {
-        index: "05 / LEARNING",
+        index: "04 / LEARNING",
         title: "Topological quantum machine learning",
-        lead: "Machine learning should help us discover, characterise and control the topological system—not serve as a decorative quantum label.",
+        lead: "Machine-learning methods can analyse data from quantum materials and quantum devices. The input data and prediction target must be physically defined.",
         body: `
-          <h3>Learning the material</h3><p>Analyse calculated and measured band structures, transport, spectroscopy and response data to classify candidate phases, identify phase boundaries and detect signatures of disorder or unwanted trivial states.</p>
-          <h3>Learning the quantum state</h3><p>Use topological and quantum-state features to classify fusion outcomes, estimate logical-state properties, identify correlations and distinguish target states from leakage or noise. Persistent homology can describe the topology of data, but data topology is not itself physical topological order.</p>
-          <h3>Learning the measurement network</h3><ul><li>Decode error syndromes and identify correlated error patterns.</li><li>Optimise adaptive measurement sequences and ancilla allocation.</li><li>Calibrate readout and detect drift in room-temperature operation.</li><li>Compare classical, quantum and hybrid learning methods under matched resource assumptions.</li></ul>
-          <div class="research-line"><span>RESEARCH STANDARD</span><p>Every model must be tied to a physical observable, a defined dataset and a measurable benchmark. We will not claim quantum advantage without a fair classical baseline.</p></div>
+          <h3>Materials data</h3>
+          <p>Classification and regression can be applied to band structures, spectra, transport measurements and phase-diagram data.</p>
+          <h3>Quantum-device data</h3>
+          <p>Potential tasks include readout classification, noise characterisation, syndrome decoding, calibration and measurement-sequence optimisation.</p>
+          <h3>Topological data analysis</h3>
+          <p>Persistent homology describes topological features of datasets. It does not, by itself, establish topological order in a physical material.</p>
+          <p>Any claimed performance improvement requires comparison with appropriate classical baselines on the same data and task.</p>
         `
       },
       language: {
-        index: "06 / PROGRAMMING",
-        title: "A language for topological quantum operations",
-        lead: "The software layer should express fusion spaces, measurement operations and adaptive protocols directly, while preventing invalid operations at the type and verification levels.",
+        index: "05 / PROGRAMMING",
+        title: "Quantum language engineering",
+        lead: "A software model for specifying fusion constraints, measurements and adaptive quantum-control sequences.",
         body: `
-          <h3>Core language objects</h3><p>Represent anyon or excitation types, fusion outcomes, total-charge constraints, logical registers, ancillas, measurement operators and classical feed-forward as explicit typed objects.</p>
-          <h3>Measurement-first execution</h3><p>A program describes preparation, joint charge measurement, outcome-dependent branching, correction and verification. Braiding may be represented where relevant, but it is not the default computational primitive of this programme.</p>
-          <h3>Compiler and runtime</h3><ul><li>Type-check fusion rules and total-charge conservation.</li><li>Compile abstract measurements to device-specific parity, interferometric or sensor operations.</li><li>Schedule measurements and classical feed-forward with latency and error budgets.</li><li>Track provenance, calibration, leakage and logical error estimates.</li></ul>
-          <div class="research-line"><span>LONG-TERM AIM</span><p>A verifiable programming model in which the mathematical validity of topological operations is checked before hardware execution.</p></div>
+          <h3>Formal operations</h3>
+          <p>Represent charge types, allowed fusion outcomes, total-charge constraints, ancilla preparation and joint measurements as explicit program objects.</p>
+          <h3>Execution</h3>
+          <p>Compile measurement protocols into device operations, track measurement outcomes and implement classical feed-forward. Validate fusion constraints before execution.</p>
         `
       }
     };
