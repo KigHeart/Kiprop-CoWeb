@@ -431,10 +431,12 @@ a:hover { color: var(--green); }
   padding: 17px 18px;
   background: rgba(231,222,199,.62);
   border-left: 2px solid var(--green);
-  color: #174c2d;
-  font-family: "Cambria Math", "STIX Two Math", "DejaVu Serif", Georgia, serif;
-  font-size: clamp(15px, 1.9vw, 20px);
-  line-height: 1.7;
+  color: var(--green);
+  font-family: "STIX Two Math", "Cambria Math", "DejaVu Serif", Georgia, serif;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: .01em;
   white-space: normal;
   overflow-wrap: anywhere;
   scrollbar-width: thin;
