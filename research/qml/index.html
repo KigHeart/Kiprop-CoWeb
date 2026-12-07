@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5cf">
+<meta name="description" content="Topological quantum deep learning: research programme, mathematical foundations and technical questions at τQDhub.">
+<title>Topological quantum deep learning — τQDhub</title>
+<link rel="icon" href="../../favicon.svg?v=20261207b" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=20261207l">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<main class="research-shell">
+<nav class="research-nav" aria-label="Main navigation"><a href="../../">← τQDhub / Research directory</a><span>KENYA · RESEARCH PROGRAMME</span></nav>
+<header class="research-hero">
+<div class="research-kicker">04 / Learning</div>
+<h1>Topological quantum deep learning</h1>
+<p>This research area brings together three related but distinct programmes: learning on topological and higher-order structured data, quantum models for topological data, and categorical principles for composing learning architectures. The goal is to determine where topology changes the representation or learning task—and where quantum computation offers a genuine advantage.</p>
+</header>
+<div class="research-layout">
+<div class="research-main">
+<section class="research-section" id="section-1"><h2>Data structures beyond graphs</h2><p>Graphs encode pairwise relations. Simplicial complexes, cell complexes and hypergraphs can represent higher-order interactions such as group membership, multi-body couplings and relational constraints. Their signals live on vertices, edges and higher-dimensional cells.</p><p>Persistent homology adds scale: a filtration tracks which components, loops and higher-dimensional cavities survive as a geometric threshold changes. Sheaf-based methods add local data and consistency maps across a space. These structures provide candidate representations, not automatic performance gains.</p></section>
+<section class="research-section" id="section-2"><h2>Mathematical building blocks</h2><div class="research-equation"><span class="eq-label">COMBINATORIAL HODGE LAPLACIAN</span><span class="formula">Lk = BkᵀBk + Bk+1Bk+1ᵀ</span><p>Bk is the boundary operator from k-simplices to (k−1)-simplices. The Hodge Laplacian acts on k-dimensional signals and its kernel is linked to harmonic representatives of homology.</p></div><div class="research-equation"><span class="eq-label">PERSISTENT HOMOLOGY</span><span class="formula">Kε ⊆ Kε′  ⇒  Hk(Kε) → Hk(Kε′),  ε ≤ ε′</span><p>The induced map tracks topological features across a nested sequence of complexes. Birth–death intervals can become features for downstream learning.</p></div><div class="research-equation"><span class="eq-label">VARIATIONAL QUANTUM MODEL</span><span class="formula">fθ(x) = ⟨0|Uθ(x)† O Uθ(x)|0⟩</span><p>A data-encoding circuit prepares a state and an observable supplies the model output. State-preparation, measurement and trainability costs must be counted.</p></div><div class="research-equation"><span class="eq-label">FUNCTORIAL COMPOSITION</span><span class="formula">F(g ∘ f) = F(g) ∘ F(f),  F(idX) = idF(X)</span><p>A functor preserves composition and identities. This is a structural constraint for compositional architectures, not a complete learning algorithm.</p></div></section>
+<section class="research-section" id="section-3"><h2>Possible architecture</h2><ol><li>Construct a complex or structured space from measured or simulated data.</li><li>Compute topological descriptors, chain-level signals or sheaf data.</li><li>Choose a classical, quantum or hybrid encoder with explicit resource accounting.</li><li>Train against a task-specific objective and compare with strong classical baselines.</li><li>Test stability under perturbations, sampling changes and shifts in data scale.</li></ol></section>
+<section class="research-section" id="section-4"><h2>What would count as progress?</h2><p>A credible result should identify the task, dataset regime, topological representation, model class and computational budget. It should compare against non-topological and classical topological baselines, report optimisation and sampling costs, and test whether any improvement survives changes in scale or noise.</p><p>For quantum models, the relevant question is not whether a quantum circuit can represent the data, but whether the end-to-end pipeline—including encoding and measurement—offers a measurable advantage for a well-defined problem.</p></section>
+<section class="research-section research-references" id="references"><h2>Primary references</h2><ul><li><a href="https://doi.org/10.1007/s10462-024-10710-9" target="_blank" rel="noopener">Zia et al., Topological Deep Learning: A Review (2024)</a></li><li><a href="https://doi.org/10.1007/s10462-025-11462-w" target="_blank" rel="noopener">Topological Data Analysis and Topological Deep Learning Beyond Persistent Homology</a></li><li><a href="https://arxiv.org/abs/2402.15332" target="_blank" rel="noopener">Gavranović et al., Categorical Deep Learning (2024)</a></li><li><a href="https://doi.org/10.1103/PhysRevA.110.042616" target="_blank" rel="noopener">Scali, Umeano & Kyriienko, Quantum Topological Data Analysis (2024)</a></li></ul></section>
+</div>
+<aside class="research-aside"><h2>ON THIS PAGE</h2><a href="#section-1">Data structures beyond graphs</a><a href="#section-2">Mathematical building blocks</a><a href="#section-3">Possible architecture</a><a href="#section-4">What would count as progress?</a><a href="#references">Primary references</a></aside>
+</div>
+<footer class="research-footer"><a href="../../">τQDhub</a><span>Research programme · 04 / Learning</span></footer>
+</main>
+</body>
+</html>
