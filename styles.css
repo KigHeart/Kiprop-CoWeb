@@ -34,27 +34,25 @@ a:hover { color: var(--green); }
 }
 .wordmark {
   display: inline-block;
-  font-family: Papyrus, "Palatino Linotype", "Book Antiqua", fantasy;
+  color: var(--green);
+  font-family: Papyrus, "Palatino Linotype", "Book Antiqua", "Times New Roman", fantasy;
   font-size: clamp(34px, 4vw, 49px);
   line-height: 1.2;
   font-weight: 400;
-  letter-spacing: -.055em;
+  letter-spacing: -.03em;
   white-space: nowrap;
 }
-.wordmark span { color: var(--green); }
-.wordmark .umlaut {
+.wordmark:hover { color: var(--green); }
+.wordmark .copyright {
   position: relative;
-  color: inherit;
-}
-.wordmark .umlaut .dots {
-  position: absolute;
-  top: -.34em;
-  left: .02em;
-  color: var(--green);
+  top: -.1em;
+  margin-left: .08em;
+  color: rgba(22,139,75,.6);
   font-family: Arial, sans-serif;
-  font-size: .68em;
-  line-height: 1;
-  letter-spacing: .04em;
+  font-size: .36em;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: super;
 }
 .hero {
   margin: clamp(110px, 12vh, 145px) auto 0;
@@ -147,8 +145,8 @@ a:hover { color: var(--green); }
   width: min(100%, 920px);
   margin: 64px auto 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 40px;
   color: var(--green);
 }
 .concept { min-width: 0; }
