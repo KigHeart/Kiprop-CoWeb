@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5cf">
+<meta name="description" content="Measurement-only topological computation: research programme, mathematical foundations and technical questions at τQDhub.">
+<title>Measurement-only topological computation — τQDhub</title>
+<link rel="icon" href="../../favicon.svg?v=20261207b" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=20261207l">
+<link rel="stylesheet" href="../../research.css">
+</head>
+<body>
+<main class="research-shell">
+<nav class="research-nav" aria-label="Main navigation"><a href="../../">← τQDhub / Research directory</a><span>KENYA · RESEARCH PROGRAMME</span></nav>
+<header class="research-hero">
+<div class="research-kicker">02 / Computation</div>
+<h1>Measurement-only topological computation</h1>
+<p>Measurement-only topological computation uses measurements of collective topological charge to enact logical transformations in a non-local fusion space. The computational primitive is not an ordinary projective readout of an individual qubit: it is a carefully ordered, adaptive measurement protocol whose outcomes determine subsequent corrections.</p>
+</header>
+<div class="research-layout">
+<div class="research-main">
+<section class="research-section" id="section-1"><h2>Computational model</h2><p>In a non-Abelian anyon system, several anyons can encode information in the ways their charges fuse, while the total charge is fixed. Logical information is stored non-locally: local perturbations need not reveal or directly manipulate the encoded fusion degree of freedom.</p><p>A measurement-only architecture replaces the physical exchange of anyons with preparation of ancillary anyon pairs, joint-charge measurements and outcome-dependent feed-forward. This is attractive where moving quasiparticles is difficult but local charge-sensitive measurements may be engineered.</p></section>
+<section class="research-section" id="section-2"><h2>Fusion and measurement</h2><div class="research-equation"><span class="eq-label">ISING FUSION</span><span class="formula">σ × σ = 1 + ψ</span><p>Two Ising anyons may fuse to vacuum charge 1 or fermion charge ψ. The fusion outcome labels a channel in the encoded Hilbert space.</p></div><div class="research-equation"><span class="eq-label">CHARGE MEASUREMENT</span><span class="formula">p(c) = ⟨Ψ|Πc|Ψ⟩,  |Ψ⟩ → Πc|Ψ⟩ / √p(c)</span><p>Πc projects onto total charge c. The outcome probability and conditional state update must both be represented by the protocol.</p></div><div class="research-equation"><span class="eq-label">MEASUREMENT-GENERATED BRAID</span><span class="formula">Π̃M₃ Π̃M₂ Π̃M₁ ∝ Raa ⊗ |ā,a;0⟩⟨ā,a;0|</span><p>For the specified forced-teleportation protocol and measurement ordering, the sequence reproduces a braid operator up to an outcome-dependent phase and restores the ancilla resource state.</p></div></section>
+<section class="research-section" id="section-3"><h2>Protocol architecture</h2><ol><li>Prepare the computational anyons in a known total-charge sector.</li><li>Create an ancillary pair in a specified fusion channel.</li><li>Perform the first joint-charge measurement and record its outcome.</li><li>Continue with the prescribed sequence of measurements, conditioning later operations on earlier results.</li><li>Apply the required by-product correction or update the Pauli/frame record.</li><li>Verify that the ancilla has returned to its required resource state and that leakage has been detected.</li></ol></section>
+<section class="research-section" id="section-4"><h2>Engineering questions</h2><ul><li>What physical observable measures the required collective charge without resolving unwanted local information?</li><li>How are measurement errors, leakage and false charge assignment handled?</li><li>What is the full protocol success probability, including state preparation and readout?</li><li>Can feed-forward complete within the coherence time of the encoded fusion space?</li><li>Which anyon models support a universal gate set under the available measurement primitives?</li></ul><div class="research-note"><p>The braid-equivalence statement is protocol-specific. It must not be treated as a universal identity for arbitrary anyon models, projectors or measurement orderings.</p></div></section>
+<section class="research-section research-references" id="references"><h2>Primary references</h2><ul><li><a href="https://arxiv.org/abs/0802.0279" target="_blank" rel="noopener">Bonderson, Freedman & Nayak, Measurement-Only Topological Quantum Computation (2008)</a></li><li><a href="https://doi.org/10.1103/PhysRevLett.101.010501" target="_blank" rel="noopener">Physical Review Letters 101, 010501</a></li></ul></section>
+</div>
+<aside class="research-aside"><h2>ON THIS PAGE</h2><a href="#section-1">Computational model</a><a href="#section-2">Fusion and measurement</a><a href="#section-3">Protocol architecture</a><a href="#section-4">Engineering questions</a><a href="#references">Primary references</a></aside>
+</div>
+<footer class="research-footer"><a href="../../">τQDhub</a><span>Research programme · 02 / Computation</span></footer>
+</main>
+</body>
+</html>
