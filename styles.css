@@ -387,3 +387,13 @@ a:hover { color: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   .topic-detail { scroll-behavior: auto; }
 }
+
+
+/* Seven-card programme: keep the final, software-focused card balanced. */
+@media (min-width: 701px) {
+  .concept:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 446px);
+    justify-self: center;
+  }
+}
