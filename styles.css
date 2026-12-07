@@ -397,3 +397,80 @@ a:hover { color: var(--green); }
     justify-self: center;
   }
 }
+
+
+/* Equation-led research panels */
+.equation-entry {
+  margin: 0 0 22px;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid rgba(90,75,48,.18);
+}
+.equation-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.equation-heading > span,
+.equation-sources > span {
+  flex: 0 0 auto;
+  color: var(--green);
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+.equation-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.equation-formula {
+  width: 100%;
+  overflow-x: auto;
+  padding: 17px 18px;
+  background: rgba(231,222,199,.62);
+  border-left: 2px solid var(--green);
+  color: #174c2d;
+  font-family: "Cambria Math", "STIX Two Math", "DejaVu Serif", Georgia, serif;
+  font-size: clamp(15px, 1.9vw, 20px);
+  line-height: 1.7;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.equation-explanation {
+  max-width: 790px;
+  margin: 12px 0 0;
+  color: #514a3c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.equation-sources {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(90,75,48,.22);
+}
+.equation-sources ul {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.equation-sources li {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.equation-sources a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: rgba(22,139,75,.35);
+  text-underline-offset: 3px;
+}
+.equation-sources a:hover { text-decoration-color: currentColor; }
+@media (max-width: 700px) {
+  .equation-entry { padding: 15px 0 17px; }
+  .equation-formula { padding: 13px 12px; font-size: 15px; }
+  .equation-heading { gap: 9px; }
+}
