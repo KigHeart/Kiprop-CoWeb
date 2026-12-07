@@ -200,110 +200,113 @@
   </main>
 
   <script>
+    const equation = (n, title, formula, explanation) => `
+      <article class="equation-entry">
+        <div class="equation-heading"><span>EQ. ${n}</span><h3>${title}</h3></div>
+        <div class="equation-formula" role="math">${formula}</div>
+        <p class="equation-explanation">${explanation}</p>
+      </article>`;
+    const source = (items) => `
+      <div class="equation-sources"><span>PRIMARY REFERENCES</span><ul>${items.map(([label,url]) => `<li><a href="${url}" target="_blank" rel="noopener">${label}</a></li>`).join("")}</ul></div>`;
+    const research = (items, refs) => items.map((e,i)=>equation(i+1,...e)).join("") + source(refs);
     const topics = {
       materials: {
         index: "01 / MATERIALS",
-        title: "Materials",
-        lead: "Different materials perform different functions. No single material in this list is an established room-temperature non-Abelian topological computer.",
-        body: `
-          <h3>Room-temperature spin defects</h3>
-          <p><strong>Diamond NV centres:</strong> optically addressable spin defects with demonstrated room-temperature spin control and sensing.</p>
-          <p><strong>Silicon carbide:</strong> divacancy and related spin defects are studied as optically addressable spin qubits. Their coherence and optical properties depend on defect, sample and operating conditions.</p>
-          <h3>Optical interfaces</h3>
-          <p><strong>Hexagonal boron nitride:</strong> hosts optically active defects; an emitter is not evidence of topological order.</p>
-          <p><strong>Integrated photonics:</strong> waveguides, resonators and interferometers can route and measure photons. They provide interfaces, not non-Abelian matter.</p>
-          <h3>Topological phases</h3>
-          <p>Topological-insulator, quantum-Hall, fractionalised and engineered-superconductor systems are studied for topological phases. Established non-Abelian candidates have not demonstrated stable operation at 300 K.</p>
-        `
+        title: "Topological quantum materials",
+        lead: "Three mathematical descriptions connect local spin-defect physics, topological band structure and non-Abelian-capable superconducting models. They describe different physical platforms; they should not be conflated.",
+        body: research([
+          ["Spin-1 defect Hamiltonian (NV centre)", "H<sub>NV</sub>/ℏ = D S<sub>z</sub><sup>2</sup> + γ<sub>e</sub> B · S + E(S<sub>x</sub><sup>2</sup> − S<sub>y</sub><sup>2</sup>) + H<sub>hf</sub>/ℏ", "The effective ground-state Hamiltonian for a negatively charged NV centre. D is the zero-field splitting, B the magnetic field, γ<sub>e</sub> the electron gyromagnetic ratio, E the transverse strain/electric splitting and H<sub>hf</sub> the hyperfine interaction. It models a controllable spin defect—not a topologically ordered phase."],
+          ["First Chern number of a Bloch band", "C<sub>n</sub> = (1/2π) ∫<sub>BZ</sub> F<sub>xy</sub><sup>n</sup>(k) d<sup>2</sup>k ∈ ℤ", "The Berry curvature F integrated over the Brillouin zone gives an integer invariant for an isolated band. A non-zero value signals a topologically non-trivial band and, under the relevant bulk–boundary conditions, predicts boundary modes."],
+          ["Kitaev-chain BdG Hamiltonian", "H<sub>BdG</sub>(k) = (−μ − 2t cos k) τ<sub>z</sub> + 2Δ sin k τ<sub>y</sub>", "A minimal one-dimensional spinless p-wave superconducting model. For non-zero pairing, its gapped topological regime is |μ| &lt; 2|t| in this convention. It is a model for Majorana end modes, not evidence that a particular material realises them."]
+        ],[
+          ["NV-centre effective Hamiltonian", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5607330/"],
+          ["Topological and geometrical aspects of band theory", "https://doi.org/10.1088/2515-7639/abf0b5"],
+          ["Kitaev model and topological bands", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7079706/"]
+        ])
       },
       tqc: {
         index: "02 / COMPUTATION",
         title: "Measurement-only topological computation",
-        lead: "Measurement-only protocols implement logical operations through measurements of topological charge, without requiring quasiparticle braiding as the gate operation.",
-        body: `
-          <h3>Fusion space</h3>
-          <p>For Ising anyons, the fusion rule is <span class="equation">σ × σ = 1 + ψ</span>. The fusion outcomes define a nonlocal state space when the total charge is constrained.</p>
-          <h3>Protocol</h3>
-          <p>Prepare ancillary anyons, measure joint fusion channels, and use the outcomes to teleport or transform the encoded state. Adaptive measurements and feed-forward complete the protocol.</p>
-          <h3>Universality</h3>
-          <p>Ising-anyon braiding and the corresponding basic measurement operations do not provide universal quantum computation on their own. A non-Clifford resource or a computationally universal anyon theory and measurement set is required.</p>
-          <p>Room-temperature defect-spin control is not equivalent to room-temperature non-Abelian topological order. The latter has not been demonstrated.</p>
-          <p><a href="https://doi.org/10.1103/PhysRevLett.101.010501" target="_blank" rel="noopener">Bonderson, Freedman & Nayak, Physical Review Letters 101, 010501 (2008)</a>.</p>
-        `
+        lead: "The central object is a non-local fusion space. Logical operations are generated by an adaptive sequence of non-demolition measurements of collective topological charge.",
+        body: research([
+          ["Ising-anyon fusion rule", "σ × σ = 1 + ψ", "Two Ising anyons can fuse into either vacuum charge 1 or fermion charge ψ. This two-channel structure is the elementary source of the encoded fusion degree of freedom."],
+          ["Projective topological-charge measurement", "p(c) = ⟨Ψ|Π<sub>c</sub>|Ψ⟩,   |Ψ⟩ → Π<sub>c</sub>|Ψ⟩ / √p(c)", "Π<sub>c</sub> projects a pair of anyons onto total charge c. The first expression gives the Born probability; the second is the normalised post-measurement state. The measurement must preserve the encoded degrees of freedom."],
+          ["Measurement-generated braid", "Π̃<sub>M₃</sub> Π̃<sub>M₂</sub> Π̃<sub>M₁</sub> = e<sup>iφ<sub>M</sub></sup> R<sub>aa</sub> ⊗ |aā;0⟩⟨aā;0|", "For the protocol and measurement ordering defined by Bonderson, Freedman and Nayak, three forced-teleportation operations reproduce the braid operator R up to an outcome-dependent global phase, while returning the ancillary pair to its resource state. This is not a universal identity for arbitrary anyon models or measurement sequences."]
+        ],[
+          ["Bonderson, Freedman & Nayak, Measurement-Only Topological Quantum Computation (2008)", "https://arxiv.org/abs/0802.0279"],
+          ["Physical Review Letters 101, 010501", "https://doi.org/10.1103/PhysRevLett.101.010501"]
+        ])
       },
       entanglement: {
         index: "03 / CORRELATIONS",
         title: "Multipartite topological entanglement",
-        lead: "This area concerns entanglement among multiple anyons or encoded registers, with states constrained by fusion rules and total topological charge.",
-        body: `
-          <h3>Fusion-space states</h3>
-          <p>Non-Abelian anyons can encode information in the degeneracy of their fusion space. Multi-anyon states can therefore exhibit correlations that are not local properties of individual anyons.</p>
-          <h3>Characterisation</h3>
-          <p>Relevant tools include fusion-channel measurements, state tomography, entanglement witnesses and correlation functions. Topological entanglement entropy is a separate diagnostic of long-range topological order; it is not a synonym for multipartite entanglement.</p>
-          <p><a href="https://doi.org/10.1103/PhysRevLett.96.110404" target="_blank" rel="noopener">Kitaev & Preskill, Physical Review Letters 96, 110404 (2006)</a>.</p>
-        `
+        lead: "The key mathematics is fusion-space dimension, quantum-state entropy and the universal correction to the entanglement area law. These quantities describe related but distinct aspects of many-anyon correlations.",
+        body: research([
+          ["Dimension of an n-anyon fusion space", "dim 𝓗<sub>a₁…aₙ</sub><sup>c</sup> = Σ<sub>b₁,…,bₙ₋₂</sub> N<sub>a₁a₂</sub><sup>b₁</sup> N<sub>b₁a₃</sub><sup>b₂</sup> ⋯ N<sub>bₙ₋₂aₙ</sub><sup>c</sup>", "N<sub>ab</sub><sup>c</sup> counts the allowed ways charges a and b fuse to c. The sum counts all admissible intermediate fusion paths ending in total charge c. For non-Abelian anyons this space grows non-trivially with particle number."],
+          ["Von Neumann entanglement entropy", "S(ρ<sub>A</sub>) = −Tr(ρ<sub>A</sub> log ρ<sub>A</sub>)", "Trace out subsystem B to obtain ρ<sub>A</sub>. This entropy quantifies bipartite entanglement for a pure global state; for mixed states it also contains classical correlations and must be interpreted with care."],
+          ["Topological entanglement entropy", "S(A) = α L − ln 𝓓 + ⋯,     𝓓 = √(Σ<sub>a</sub> d<sub>a</sub><sup>2</sup>)", "For a large region in a gapped two-dimensional topological phase, the leading boundary term is non-universal. The constant γ = ln 𝓓 is universal; d<sub>a</sub> are quantum dimensions and 𝓓 is the total quantum dimension. This is a diagnostic of long-range topological order, not a direct measure of every multipartite entanglement pattern."]
+        ],[
+          ["Kitaev & Preskill, Topological Entanglement Entropy (2006)", "https://doi.org/10.1103/PhysRevLett.96.110404"],
+          ["Preskill, Lecture Notes: Topological Quantum Computation", "https://users.cs.duke.edu/~reif/courses/complectures/Preskill/topological.pdf"]
+        ])
       },
       qml: {
         index: "04 / LEARNING",
         title: "Topological quantum deep learning",
-        lead: "Deep learning extended through topology, quantum computation and categorical structure. These are related mathematical programmes, not a single established algorithmic framework.",
-        body: `
-          <h3>Topological deep learning</h3>
-          <p>Neural architectures on graphs, simplicial complexes, cell complexes and other structured domains; persistent and spectral topological representations; topology-aware message passing, pooling and regularisation; and the study of topology within learned representations.</p>
-          <p>Relevant structures include persistent homology, simplicial and cellular sheaves, Hodge Laplacians, spectral sequences and topological invariants. The choice depends on the data domain and the property to be learned.</p>
-          <h3>Quantum extensions</h3>
-          <p>Quantum representations of topological data, quantum algorithms for topological invariants, quantum learning models on structured or relational data, and hybrid classical–quantum architectures. Quantum circuits may encode states or operators associated with graphs and complexes; complexity, measurement cost and classical baselines must be assessed for each task.</p>
-          <p>One concrete direction is quantum topological data analysis using density-of-states estimation for combinatorial Laplacians: <a href="https://doi.org/10.1103/PhysRevA.110.042616" target="_blank" rel="noopener">Scali, Umeano & Kyriienko, Physical Review A 110, 042616 (2024)</a>.</p>
-          <h3>Categorical deep learning</h3>
-          <p>Neural architectures described compositionally using categories, functors, monoidal structure and string diagrams. Research includes categorical accounts of differentiation and learning, compositional architecture design, invariance and equivariance, probabilistic learning through Markov categories, and sheaf- or topos-based approaches to local-to-global structure.</p>
-          <p><a href="https://arxiv.org/abs/2402.15332" target="_blank" rel="noopener">Gavranović et al., Position: Categorical Deep Learning is an Algebraic Theory of All Architectures (2024)</a>.</p>
-          <h3>Unified research questions</h3>
-          <p>How can topological representations, categorical composition and quantum information processing be combined in trainable models? Which structures are preserved by each layer? What can be computed more efficiently, and under what data, noise and hardware assumptions?</p>
-          <p>Background: <a href="https://doi.org/10.1007/s10462-024-10710-9" target="_blank" rel="noopener">Zia et al., Topological deep learning: a review of an emerging paradigm (2024)</a>; <a href="https://doi.org/10.1007/s10462-025-11462-w" target="_blank" rel="noopener">Su et al., Topological data analysis and topological deep learning beyond persistent homology (2025/2026)</a>.</p>
-        `
+        lead: "A broad programme: topology-aware learning on structured spaces, quantum models for topological data, and categorical principles for composing architectures. The equations below identify mathematical building blocks—not a claim that one unified model already exists.",
+        body: research([
+          ["Combinatorial Hodge Laplacian", "L<sub>k</sub> = B<sub>k</sub><sup>T</sup>B<sub>k</sub> + B<sub>k+1</sub>B<sub>k+1</sub><sup>T</sup>", "B<sub>k</sub> is the boundary operator from k-simplices to (k−1)-simplices. The k-th Hodge Laplacian couples lower- and higher-order adjacency and acts on signals carried by k-dimensional cells. Its kernel is linked to harmonic representatives of homology."],
+          ["Persistent homology across a filtration", "K<sub>ε</sub> ⊆ K<sub>ε′</sub>  ⇒  H<sub>k</sub>(K<sub>ε</sub>) → H<sub>k</sub>(K<sub>ε′</sub>),   ε ≤ ε′", "As scale ε increases, simplices enter a nested sequence of complexes. The induced map tracks which connected components, loops and higher-dimensional holes persist across scale; birth–death intervals become features for learning."],
+          ["Variational quantum model", "f<sub>θ</sub>(x) = ⟨0| U<sub>θ</sub>(x)<sup>†</sup> O U<sub>θ</sub>(x) |0⟩", "A data-encoding circuit U<sub>θ</sub>(x) prepares a state, and observable O supplies the model output. The useful research question is how to encode simplicial, cellular, sheaf or persistent features without hiding prohibitive state-preparation and measurement costs."],
+          ["Functorial composition of architectures", "F(g ∘ f) = F(g) ∘ F(f),     F(id<sub>X</sub>) = id<sub>F(X)</sub>", "A functor preserves composition and identities. In categorical deep learning, this expresses a structural constraint: composing pieces before or after mapping them into the model's representation must agree. Monoidal structure extends the idea to parallel/compositional inputs."]
+        ],[
+          ["Zia et al., Topological Deep Learning: A Review (2024)", "https://doi.org/10.1007/s10462-024-10710-9"],
+          ["Su et al., Topological Data Analysis and Topological Deep Learning Beyond Persistent Homology", "https://doi.org/10.1007/s10462-025-11462-w"],
+          ["Gavranović et al., Categorical Deep Learning (2024)", "https://arxiv.org/abs/2402.15332"],
+          ["Scali, Umeano & Kyriienko, Quantum Topological Data Analysis (2024)", "https://doi.org/10.1103/PhysRevA.110.042616"]
+        ])
       },
       photonics: {
         index: "05 / PHOTONICS",
         title: "Topological quantum photonics",
-        lead: "Quantum optics in photonic structures with non-trivial band topology, boundary modes or topological defects.",
-        body: `
-          <h3>Photonic platforms</h3>
-          <p>Topological photonic crystals, coupled-resonator arrays, synthetic dimensions, Floquet lattices and waveguide networks. Their band structures are characterised by invariants such as Chern numbers or winding numbers, with boundary states determined by bulk–boundary correspondence.</p>
-          <h3>Quantum states of light</h3>
-          <p>Single-photon transport, photon-pair generation, path and polarization entanglement, quantum walks, Hong–Ou–Mandel interference, squeezed states and emitter–photon interfaces in topological modes.</p>
-          <h3>Devices and measurements</h3>
-          <p>Integrated topological waveguides, cavities, sources, interferometers, spin–photon interfaces and detectors. Characterisation must include propagation loss, disorder response, mode selectivity, indistinguishability, coupling efficiency and preservation of quantum correlations.</p>
-          <p>Topological protection is conditional on the symmetry, invariant and perturbations of a particular design; it does not eliminate loss or all forms of backscattering.</p>
-          <p><a href="https://doi.org/10.1038/s44310-024-00034-5" target="_blank" rel="noopener">Gao et al., Quantum topological photonics with special focus on waveguide systems, npj Nanophotonics (2024)</a>.</p>
-        `
+        lead: "Three equations connect a fabricated photonic lattice to its band topology and to a quantum-optical measurement. The first describes light propagation; the second classifies the bands; the third tests photon indistinguishability.",
+        body: research([
+          ["Coupled-mode propagation", "i d|ψ(z)⟩/dz = H<sub>eff</sub>|ψ(z)⟩", "The amplitudes in coupled waveguides evolve along propagation coordinate z under an effective coupling Hamiltonian. Lattice geometry, coupling phases and modulation determine the photonic bands and possible edge-localised modes."],
+          ["Photonic-band Chern invariant", "C<sub>n</sub> = (1/2π) ∫<sub>BZ</sub> Ω<sub>n</sub>(k) d<sup>2</sup>k", "Ω<sub>n</sub>(k) is the Berry curvature of band n. A non-zero integer invariant predicts a topological distinction from a trivial band; bulk–boundary correspondence can produce edge modes when the relevant gap and symmetry conditions hold."],
+          ["Hong–Ou–Mandel coincidence probability", "P<sub>coin</sub> = ½ (1 − |⟨ψ₁|ψ₂⟩|²)", "For one pure photon in each input of an ideal balanced beam splitter, the coincidence probability depends on the wave-packet overlap. Identical photons bunch and suppress coincidences. In a topological device, this probes whether transport preserves the indistinguishability needed for quantum interference."]
+        ],[
+          ["Gao et al., Quantum Topological Photonics with Focus on Waveguides (2024)", "https://doi.org/10.1038/s44310-024-00034-5"],
+          ["Lan et al., A Brief Review of Topological Photonics (2022)", "https://doi.org/10.1016/J.REVIP.2022.100076"],
+          ["The Hong–Ou–Mandel Experiment (2022)", "https://doi.org/10.1140/epjd/s10053-022-00525-0"]
+        ])
       },
       qkd: {
         index: "06 / COMMUNICATIONS",
         title: "Topological quantum key distribution",
-        lead: "The intersection of quantum key distribution and topological photonic communication channels. The research question is whether a topological channel can improve transmission robustness without weakening protocol-level security.",
-        body: `
-          <h3>Quantum key distribution</h3>
-          <p>QKD establishes shared secret keys using quantum states and authenticated classical communication. Protocol families include BB84, decoy-state BB84, entanglement-based BBM92 and measurement-device-independent QKD.</p>
-          <h3>Topological photonic channel</h3>
-          <p>Investigate edge and interface modes in photonic crystals, waveguide lattices and integrated topological circuits as transport channels for single photons or entangled photon pairs. Candidate encodings include polarization, path, time-bin and frequency degrees of freedom.</p>
-          <h3>Security and performance</h3>
-          <p>Measure channel loss, quantum bit error rate, visibility, mode fidelity, key rate and stability under controlled disorder. Security analysis must use a composable proof for the actual source, channel and detector model, including finite-key effects and implementation side channels.</p>
-          <p>Topological transport does not itself authenticate users, prevent photon-number-splitting attacks, close detector side channels or prove secrecy. The security proof remains a property of the QKD protocol and its implementation.</p>
-          <h3>Research status</h3>
-          <p>Topological photonic transport and protection of quantum optical states have experimental foundations. A topological channel should not be described as a secure QKD protocol without a complete protocol design, security proof and experimental key-distribution result.</p>
-          <p><a href="https://doi.org/10.1038/s44310-024-00034-5" target="_blank" rel="noopener">Gao et al., Quantum topological photonics with special focus on waveguide systems (2024)</a>.</p>
-        `
+        lead: "The security equations belong to QKD; topology belongs to the physical photonic channel. A topological transport mode may improve tolerance to selected disorder, but it does not replace a protocol security proof.",
+        body: research([
+          ["BB84 signal states", "|0⟩<sub>Z</sub> = |0⟩,  |1⟩<sub>Z</sub> = |1⟩;   |0⟩<sub>X</sub> = (|0⟩ + |1⟩)/√2,  |1⟩<sub>X</sub> = (|0⟩ − |1⟩)/√2", "Alice prepares one of two conjugate bases; Bob measures in a randomly selected basis. Basis reconciliation identifies the sifted data, while observed errors constrain an adversary's information."],
+          ["Devetak–Winter asymptotic key bound", "r<sub>∞</sub> ≥ H(A|E) − H(A|B)", "The secret fraction is bounded by Eve's uncertainty about Alice's raw key minus Bob's remaining uncertainty. This is an asymptotic one-way bound for the specified quantum-state and device model—not a finite-size experimental key rate."],
+          ["Decoy-state BB84 key-rate bound", "R ≥ q [ Q<sub>1</sub>(1 − h₂(e<sub>1</sub>)) − Q<sub>μ</sub> f<sub>EC</sub> h₂(E<sub>μ</sub>) ]", "Q₁ and e₁ are the estimated single-photon gain and error rate; Q<sub>μ</sub> and E<sub>μ</sub> are the signal gain and overall QBER; f<sub>EC</sub> is error-correction inefficiency; q accounts for protocol sifting. A real implementation needs finite-key bounds, authentication and a side-channel-aware source/channel/detector model."]
+        ],[
+          ["Devetak–Winter key-rate analysis", "https://www.nature.com/articles/s41534-021-00494-z"],
+          ["Decoy-state BB84 key-rate derivation", "https://doi.org/10.1038/s41598-025-29144-6"],
+          ["Gao et al., Quantum Topological Photonics (2024)", "https://doi.org/10.1038/s44310-024-00034-5"]
+        ])
       },
       language: {
         index: "07 / PROGRAMMING",
         title: "Quantum language engineering",
-        lead: "A software model for specifying fusion constraints, measurements and adaptive quantum-control sequences.",
-        body: `
-          <h3>Formal operations</h3>
-          <p>Represent charge types, allowed fusion outcomes, total-charge constraints, ancilla preparation and joint measurements as explicit program objects.</p>
-          <h3>Execution</h3>
-          <p>Compile measurement protocols into device operations, track measurement outcomes and implement classical feed-forward. Validate fusion constraints before execution.</p>
-        `
+        lead: "A formal language for anyonic and quantum protocols must make physical legality, measurement outcomes and adaptive control explicit. These equations define the foundations of a typed, compositional execution model.",
+        body: research([
+          ["Fusion-category typing rule", "a ⊗ b ≅ ⊕<sub>c</sub> N<sub>ab</sub><sup>c</sup> c", "The fusion product expands into allowed output charges with multiplicities N<sub>ab</sub><sup>c</sup>. A compiler can reject a program that requests a forbidden fusion channel or violates a total-charge constraint."],
+          ["Lüders update for a charge measurement", "ρ′ = Π<sub>c</sub> ρ Π<sub>c</sub> / Tr(Π<sub>c</sub>ρ)", "A projective measurement transforms density operator ρ into the conditional post-measurement state. The denominator is the probability of outcome c. The runtime must preserve the outcome as explicit data for later branches."],
+          ["Compositional program semantics", "⟦P ; Q⟧ = ⟦Q⟧ ∘ ⟦P⟧,     ⟦skip⟧ = id", "The meaning of sequential composition is function composition. A verified compiler should preserve this law when lowering a high-level protocol into gates, measurements and device instructions; adaptive branches are selected using recorded outcomes."]
+        ],[
+          ["Gavranović et al., Categorical Deep Learning (2024)", "https://arxiv.org/abs/2402.15332"],
+          ["Bonderson, Freedman & Nayak, Measurement-Only Topological Quantum Computation (2008)", "https://arxiv.org/abs/0802.0279"],
+          ["Preskill, Lecture Notes on Topological Quantum Computation", "https://users.cs.duke.edu/~reif/courses/complectures/Preskill/topological.pdf"]
+        ])
       }
     };
 
