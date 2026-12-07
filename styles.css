@@ -353,8 +353,18 @@ a:hover { color: var(--green); }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
 }
+.equation,
+.equation-formula,
+[role="math"],
+math,
+.katex,
+.katex .mord,
+.katex .minner,
+.MathJax,
+.MathJax_Display {
+  color: #087a3a !important;
+}
 .equation {
-  color: #0d5a31;
   white-space: normal;
 }
 .research-line {
@@ -431,7 +441,7 @@ a:hover { color: var(--green); }
   padding: 17px 18px;
   background: rgba(231,222,199,.62);
   border-left: 2px solid var(--green);
-  color: #087a3a;
+  color: #087a3a !important;
   font-family: "Cambria Math", Georgia, "Times New Roman", serif;
   font-size: clamp(16px, 2vw, 21px);
   font-weight: 500;
