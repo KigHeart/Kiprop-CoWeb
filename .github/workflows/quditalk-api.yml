@@ -44,9 +44,8 @@ jobs:
       - name: Check QudiTalk browser scripts
         working-directory: .
         run: |
-          node --check quditalk/assets/quditalk-studio.js
+          node --check --input-type=module < quditalk/assets/quditalk-host.js
           node --check quditalk/assets/quditalk-watch.js
-          node --check quditalk/assets/quditalk-graphics.js
       - name: Validate local Docker Compose stack
         working-directory: .
         run: |
