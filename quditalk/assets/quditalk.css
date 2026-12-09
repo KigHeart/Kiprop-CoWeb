@@ -2,3 +2,14 @@
 .consent-line{display:flex;align-items:center;gap:9px;margin-top:12px;color:var(--ink);font-size:10px;line-height:1.5}.consent-line input{accent-color:var(--green)}.record-control{border-color:#a3312a;color:#a3312a}.studio-bottom #recording-status{margin-top:8px}
 
 .graphics-desk{margin-top:54px;padding-top:26px;border-top:1px solid var(--line)}.graphics-intro{max-width:680px;margin:0 0 20px;color:var(--muted);font-size:11px;line-height:1.7}.graphics-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr);gap:22px;align-items:start}.graphics-form{display:grid;gap:13px}.graphics-form label{display:grid;gap:7px;color:var(--muted);font-size:10px}.graphics-form input,.graphics-form select{width:100%;padding:12px;background:#fff9ec88;border:1px solid var(--line);color:var(--ink);font-size:11px}.graphic-preview{background:#201f1a;padding:10px;box-shadow:0 12px 35px #51452a14}.graphic-preview canvas{display:block;width:100%;height:auto;background:#eee5cf}.graphics-desk .setup-heading{align-items:center}@media(max-width:700px){.graphics-layout{grid-template-columns:1fr}.graphic-preview{padding:6px}}
+
+
+/* Unified QudiTalk page: production controls are revealed only in host or invited-guest mode. */
+.host-workspace{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.host-workspace[hidden]{display:none}
+.host-workspace .studio-setup,.host-workspace .studio-console{margin-top:20px;padding:24px;background:#fff7e733;border:1px solid #fff9e2}
+.host-workspace .studio-console[hidden]{display:none}
+.host-workspace .graphics-desk{margin-top:28px}
+.host-workspace .studio-next{margin-top:32px}
+#host-access-link{color:var(--muted)}
+#host-access-link:hover{color:var(--green)}
