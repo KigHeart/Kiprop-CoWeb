@@ -230,7 +230,7 @@ async fn publish_episode(
             "message": format!("Publish QudiTalk episode: {title}"),
             "content": content,
             "sha": sha,
-            "branch": cfg.publish_branch,
+            "branch": cfg.publish_branch.clone(),
         }))
         .send().await;
     match update {
@@ -417,6 +417,14 @@ async fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn published_media_urls_must_be_public_https() {
+        assert!(public_https_url("https://media.example.org/episode.mp4"));
+        assert!(!public_https_url("http://media.example.org/episode.mp4"));
+        assert!(!public_https_url("https://media example.org/episode.mp4"));
+        assert!(!public_https_url("file:///private/episode.mp4"));
+    }
 
     #[test]
     fn room_names_are_strict_and_bounded() {
