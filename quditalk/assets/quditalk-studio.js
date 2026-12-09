@@ -4,6 +4,18 @@ let egressId = null;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const role = params.get("role") === "guest" ? "guest" : "host";
+const workspace = $("host-workspace");
+const hostLink = $("host-access-link");
+const guestMode = role === "guest";
+if (params.get("mode") === "host" || guestMode) workspace.hidden = false;
+if (hostLink) hostLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  workspace.hidden = false;
+  const url = new URL(location.href);
+  url.searchParams.set("mode", "host");
+  history.replaceState({}, "", url);
+  workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 $("room-name").value = params.get("room") || "quditalk-" + new Date().toISOString().slice(0, 10);
 $("participant-name").value = params.get("name") || "";
