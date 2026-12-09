@@ -8,6 +8,7 @@ use axum::{
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
 use hmac::{Hmac, Mac};
 use jsonwebtoken::{encode, Algorithm, EncodingKey, Header};
+use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use std::{env, sync::Arc, time::{SystemTime, UNIX_EPOCH}};
@@ -24,6 +25,11 @@ struct Config {
     host_key: String,
     invite_secret: Vec<u8>,
     allowed_origin: String,
+    recording_endpoint: String,
+    recording_region: String,
+    recording_bucket: String,
+    recording_access_key: String,
+    recording_secret: String,
 }
 
 #[derive(Deserialize)]
@@ -117,6 +123,77 @@ async fn create_invite(
     (StatusCode::CREATED, Json(InviteResponse { invite_token, expires_at })).into_response()
 }
 
+fn livekit_http_url(url: &str) -> String {
+    url.replacen("wss://", "https://", 1).replacen("ws://", "http://", 1).trim_end_matches('/').to_string()
+}
+fn recording_admin_token(cfg: &Config) -> Result<String, jsonwebtoken::errors::Error> {
+    let issued = now();
+    let claims = RecordClaims {
+        iss: cfg.livekit_key.clone(),
+        sub: "quditalk-recorder".to_string(),
+        nbf: issued.saturating_sub(5),
+        exp: issued + 60,
+        video: RecordGrant { room_record: true },
+    };
+    encode(&Header::new(Algorithm::HS256), &claims, &EncodingKey::from_secret(cfg.livekit_secret.as_bytes()))
+}
+async fn start_recording(State(cfg): State<Arc<Config>>, headers: HeaderMap, Json(body): Json<RecordingRequest>) -> Response {
+    if !host_authorized(&headers, &cfg) { return fail(StatusCode::UNAUTHORIZED, "Host authentication failed."); }
+    if !body.consent_confirmed { return fail(StatusCode::BAD_REQUEST, "Recording consent must be confirmed."); }
+    if !valid_room(&body.room_name) { return fail(StatusCode::BAD_REQUEST, "Invalid room name."); }
+    if cfg.recording_bucket.is_empty() || cfg.recording_access_key.is_empty() || cfg.recording_secret.is_empty() {
+        return fail(StatusCode::SERVICE_UNAVAILABLE, "Recording storage is not configured on this server.");
+    }
+    let token = match recording_admin_token(&cfg) { Ok(t) => t, Err(_) => return fail(StatusCode::INTERNAL_SERVER_ERROR, "Could not authorize recording request.") };
+    let s3 = serde_json::json!({
+        "endpoint": cfg.recording_endpoint,
+        "region": cfg.recording_region,
+        "bucket": cfg.recording_bucket,
+        "access_key": cfg.recording_access_key,
+        "secret": cfg.recording_secret,
+        "force_path_style": !cfg.recording_endpoint.is_empty()
+    });
+    let request = serde_json::json!({
+        "room_name": body.room_name,
+        "layout": "speaker",
+        "file_outputs": [{
+            "file_type": "MP4",
+            "filepath": "quditalk/{room_name}/{time}.mp4",
+            "s3": s3
+        }],
+        "segment_outputs": [{
+            "filename_prefix": "quditalk/{room_name}/live",
+            "playlist_name": "archive.m3u8",
+            "live_playlist_name": "live.m3u8",
+            "segment_duration": 2,
+            "s3": s3
+        }]
+    });
+    let url = format!("{}/twirp/livekit.Egress/StartRoomCompositeEgress", livekit_http_url(&cfg.livekit_url));
+    let result = Client::new().post(url).bearer_auth(token).json(&request).send().await;
+    match result {
+        Ok(response) if response.status().is_success() => {
+            let value: serde_json::Value = match response.json().await { Ok(v) => v, Err(_) => return fail(StatusCode::BAD_GATEWAY, "Recording service returned invalid JSON.") };
+            let egress_id = value.get("egress_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            if egress_id.is_empty() { return fail(StatusCode::BAD_GATEWAY, "Recording service did not return an egress ID."); }
+            (StatusCode::CREATED, Json(RecordingResponse { egress_id, status: "starting".to_string() })).into_response()
+        }
+        Ok(response) => fail(StatusCode::BAD_GATEWAY, &format!("Recording service rejected the request (HTTP {}).", response.status())),
+        Err(_) => fail(StatusCode::BAD_GATEWAY, "Could not reach the LiveKit recording service."),
+    }
+}
+async fn stop_recording(State(cfg): State<Arc<Config>>, headers: HeaderMap, Json(body): Json<StopRecordingRequest>) -> Response {
+    if !host_authorized(&headers, &cfg) { return fail(StatusCode::UNAUTHORIZED, "Host authentication failed."); }
+    if body.egress_id.trim().is_empty() || body.egress_id.len() > 128 { return fail(StatusCode::BAD_REQUEST, "Invalid recording ID."); }
+    let token = match recording_admin_token(&cfg) { Ok(t) => t, Err(_) => return fail(StatusCode::INTERNAL_SERVER_ERROR, "Could not authorize recording request.") };
+    let url = format!("{}/twirp/livekit.Egress/StopEgress", livekit_http_url(&cfg.livekit_url));
+    match Client::new().post(url).bearer_auth(token).json(&serde_json::json!({"egress_id":body.egress_id})).send().await {
+        Ok(response) if response.status().is_success() => (StatusCode::OK, Json(serde_json::json!({"status":"stopping"}))).into_response(),
+        Ok(response) => fail(StatusCode::BAD_GATEWAY, &format!("Recording service rejected stop request (HTTP {}).", response.status())),
+        Err(_) => fail(StatusCode::BAD_GATEWAY, "Could not reach the LiveKit recording service."),
+    }
+}
+
 async fn create_token(
     State(cfg): State<Arc<Config>>,
     headers: HeaderMap,
@@ -170,6 +247,11 @@ async fn main() {
         host_key: env::var("QUDITALK_STUDIO_KEY").expect("QUDITALK_STUDIO_KEY is required"),
         invite_secret: env::var("QUDITALK_INVITE_SECRET").expect("QUDITALK_INVITE_SECRET is required").into_bytes(),
         allowed_origin: env::var("QUDITALK_ALLOWED_ORIGIN").unwrap_or_else(|_| "https://kigheart.github.io".to_string()),
+        recording_endpoint: env::var("RECORDING_S3_ENDPOINT").unwrap_or_default(),
+        recording_region: env::var("RECORDING_S3_REGION").unwrap_or_default(),
+        recording_bucket: env::var("RECORDING_S3_BUCKET").unwrap_or_default(),
+        recording_access_key: env::var("RECORDING_S3_ACCESS_KEY").unwrap_or_default(),
+        recording_secret: env::var("RECORDING_S3_SECRET").unwrap_or_default(),
     });
     let cors = CorsLayer::new()
         .allow_origin(cfg.allowed_origin.parse().expect("invalid QUDITALK_ALLOWED_ORIGIN"))
@@ -179,6 +261,8 @@ async fn main() {
         .route("/health", get(health))
         .route("/api/invite", post(create_invite))
         .route("/api/token", post(create_token))
+        .route("/api/recording/start", post(start_recording))
+        .route("/api/recording/stop", post(stop_recording))
         .with_state(cfg)
         .layer(cors);
     let address = env::var("QUDITALK_BIND").unwrap_or_else(|_| "0.0.0.0:8080".to_string());
