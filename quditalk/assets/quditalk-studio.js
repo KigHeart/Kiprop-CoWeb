@@ -10,6 +10,7 @@ $("participant-name").value = params.get("name") || "";
 $("api-endpoint").value = params.get("api") || "";
 
 if (role === "guest") {
+  $("publish-desk").hidden = true;
   $("host-key-field").hidden = true;
   $("copy-guest-link").hidden = true;
   $("copy-session-link").hidden = true;
@@ -264,4 +265,49 @@ $("leave-room").addEventListener("click", async () => {
   $("setup").hidden = false;
   $("join-room").disabled = false;
   status("You have left the studio.");
+});
+
+
+$("publish-episode").addEventListener("click", async () => {
+  const endpoint = $("api-endpoint").value.trim().replace(/\\/api\\/token\\/?$/, "/api/episodes/publish");
+  const title = $("publish-title").value.trim();
+  const videoUrl = $("publish-video-url").value.trim();
+  if (!endpoint || !title || !videoUrl) {
+    $("publish-status").textContent = "Enter the API endpoint, episode title and public MP4 URL.";
+    return;
+  }
+  if (!$("studio-key").value) {
+    $("publish-status").textContent = "The host access key is required.";
+    return;
+  }
+  $("publish-episode").disabled = true;
+  $("publish-status").textContent = "Publishing the episode to the QudiTalk archive…";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Studio-Key": $("studio-key").value },
+      body: JSON.stringify({
+        title,
+        video_url: videoUrl,
+        guest: $("publish-guest").value.trim(),
+        date: $("publish-date").value,
+        detail: $("publish-detail").value.trim(),
+        poster: $("publish-poster").value.trim() || null,
+        feature: $("publish-feature").checked
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || "Episode publication failed.");
+    $("publish-status").textContent = "Published. The archive will refresh automatically. " + (data.commit_url || "");
+    $("publish-title").value = "";
+    $("publish-video-url").value = "";
+    $("publish-guest").value = "";
+    $("publish-detail").value = "";
+    $("publish-poster").value = "";
+    $("publish-feature").checked = false;
+  } catch (error) {
+    $("publish-status").textContent = error.message || "Episode publication failed.";
+  } finally {
+    $("publish-episode").disabled = false;
+  }
 });
