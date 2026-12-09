@@ -291,3 +291,38 @@ async fn main() {
     println!("QudiTalk token service listening on {address}");
     axum::serve(listener, app).await.expect("server failed");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn room_names_are_strict_and_bounded() {
+        assert!(valid_room("quditalk-episode-01"));
+        assert!(valid_room("room_2027"));
+        assert!(!valid_room(""));
+        assert!(!valid_room("../private"));
+        assert!(!valid_room("room name"));
+        assert!(!valid_room(&"a".repeat(65)));
+    }
+
+    #[test]
+    fn host_key_comparison_requires_exact_match() {
+        assert!(constant_time_eq(b"studio-secret", b"studio-secret"));
+        assert!(!constant_time_eq(b"studio-secret", b"studio-secret2"));
+        assert!(!constant_time_eq(b"secret", b""));
+    }
+
+    #[test]
+    fn guest_invites_are_room_bound_signed_and_expiring() {
+        let secret = b"test-only-invite-secret";
+        let expiry = now() + 60;
+        let invite = make_invite("room-a", expiry, secret);
+        assert!(check_invite(&invite, "room-a", secret));
+        assert!(!check_invite(&invite, "room-b", secret));
+        assert!(!check_invite(&invite, "room-a", b"wrong-secret"));
+        let expired = make_invite("room-a", now().saturating_sub(1), secret);
+        assert!(!check_invite(&expired, "room-a", secret));
+        assert!(!check_invite("not-a-token", "room-a", secret));
+    }
+}
