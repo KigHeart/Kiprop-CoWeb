@@ -43,3 +43,16 @@ Run `python3 -m http.server 8000` from the repository root and open `http://loca
 - Obtain explicit recording consent from every participant and visibly indicate when recording is active.
 - Keep master recordings in object storage; publish reviewed episodes to the public archive.
 - Add authenticated Egress start/stop controls and a producer workflow before treating recording as production-ready.
+
+## Rust studio API included
+
+A first backend service is now in `server/`:
+
+- `POST /api/invite` — host-authenticated, signed guest invitations (24-hour expiry).
+- `POST /api/token` — short-lived, room-scoped LiveKit tokens; host requests require the studio key, guest requests require a valid signed invitation for that room.
+- `POST /api/recording/start` and `/api/recording/stop` — consent-gated LiveKit Egress recording to MP4 and HLS segments in S3-compatible storage.
+- `GET /health` — process health check.
+
+Build with `docker build -t quditalk-studio-api quditalk/server`. Supply real secrets through the deployment environment; never commit them. Put the API behind HTTPS and a reverse proxy. Set the Studio API endpoint in the Studio page to the deployed `/api/token` URL. The invite and recording routes are derived from that endpoint by the browser client.
+
+**Deployment is not yet active.** This repository contains the frontend and Rust API source, but a reachable LiveKit deployment, Egress workers, object storage, DNS/TLS and the API service still need to be provisioned and configured. GitHub Pages cannot run these services. The API is an initial implementation and must pass a deployment integration test against the chosen LiveKit server and S3 provider before being used for a real broadcast.
