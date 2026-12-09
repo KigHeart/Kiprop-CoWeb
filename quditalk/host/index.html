@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#111827"><title>QudiTalk · Private Production</title><link rel="stylesheet" href="../assets/quditalk-host.css?v=1"></head>
+<body>
+<header class="topbar"><a class="brand" href="../">τQDhub <span>/ QudiTalk</span></a><div class="private-label"><i></i> PRIVATE PRODUCTION</div></header>
+<main class="shell">
+<section class="intro"><p class="eyebrow">PRIVATE HOST ENVIRONMENT</p><h1>QudiTalk <em>Control Room</em></h1><p>Host private conversations, bring guests into the room, broadcast and record the session, then publish the finished podcast.</p></section>
+<section class="connect panel" id="connect-panel"><div class="section-title"><div><p class="eyebrow">01 / SESSION</p><h2>Prepare your room</h2></div><span class="status" id="connection-state">NOT CONNECTED</span></div>
+<form id="join-form" class="setup-grid">
+<label>Meeting / episode name<input id="room-name" required maxlength="64" pattern="[A-Za-z0-9_-]+" value="quditalk-session" autocomplete="off"></label>
+<label>Your display name<input id="participant-name" required maxlength="48" value="Host" autocomplete="name"></label>
+<label>Production API URL<input id="api-url" type="url" placeholder="https://your-api.example.com" required></label>
+<label id="host-key-wrap">Private host key<input id="host-key" type="password" autocomplete="off" placeholder="Your host access key"></label>
+<div class="form-actions"><button class="primary" type="submit" id="join-button">Enter production room</button><p id="join-message" role="status">Your API and LiveKit deployment must be configured before joining.</p></div>
+</form></section>
+<section class="room panel" id="room-panel" hidden>
+<div class="section-title"><div><p class="eyebrow">02 / LIVE ROOM</p><h2 id="room-heading">Production room</h2></div><span class="status connected" id="room-state">CONNECTED</span></div>
+<div class="stage" id="participant-grid"><div class="stage-empty" id="stage-empty">Your meeting stage will appear here.</div></div>
+<div class="toolbar">
+<button id="mic-button" class="tool" disabled>Mute microphone</button><button id="camera-button" class="tool" disabled>Turn camera off</button><button id="share-button" class="tool" disabled>Share screen</button><button id="invite-button" class="tool" disabled>Invite guest</button><button id="leave-button" class="danger" disabled>Leave room</button>
+</div>
+<div class="production-grid">
+<section class="subpanel"><p class="eyebrow">03 / BROADCAST & RECORD</p><h3>Production output</h3><p class="muted">Recording creates the programme master and HLS output through your configured LiveKit Egress service.</p><label class="consent"><input id="consent" type="checkbox"> I have obtained and confirmed recording consent from every participant.</label><div class="inline-actions"><button id="record-button" class="primary" disabled>Start recording</button><span id="record-state" class="muted">Not recording</span></div><label class="field-label">Recording ID<input id="egress-id" readonly placeholder="Created when recording starts"></label></section>
+<section class="subpanel"><p class="eyebrow">04 / EPISODE PUBLISHING</p><h3>Publish a conversation</h3><p class="muted">Publish only after reviewing the recording and placing its public HTTPS video URL in your media storage.</p><form id="publish-form"><label>Episode title<input id="episode-title" required maxlength="120"></label><label>Guest / conversation with<input id="episode-guest" maxlength="120"></label><label>Public video URL<input id="episode-video" type="url" required placeholder="https://…/episode.mp4"></label><label>Poster image URL<input id="episode-poster" type="url" placeholder="https://…/poster.jpg"></label><label>Episode date<input id="episode-date" type="date"></label><label>Short description<input id="episode-detail" maxlength="240"></label><label class="consent"><input id="episode-feature" type="checkbox"> Feature this episode on the public QudiTalk page</label><button class="primary" type="submit" id="publish-button" disabled>Publish episode</button><p id="publish-message" class="muted" role="status"></p></form></section>
+</div>
+</section>
+<footer><span>QudiTalk · Private production environment</span><a href="../">Public broadcast page ↗</a></footer>
+</main>
+<dialog id="invite-dialog"><form method="dialog"><button class="close" aria-label="Close">×</button><p class="eyebrow">GUEST INVITATION</p><h2>Invite a participant</h2><p class="muted">This private link is bound to this room and expires after 24 hours.</p><textarea id="invite-url" readonly rows="3"></textarea><button type="button" class="primary" id="copy-invite">Copy invitation link</button><p id="invite-message" role="status"></p></form></dialog>
+<script type="module" src="../assets/quditalk-host.js?v=1"></script>
+</body></html>
