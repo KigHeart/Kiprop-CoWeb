@@ -20,6 +20,7 @@ type HmacSha256 = Hmac<Sha256>;
 #[derive(Clone)]
 struct Config {
     livekit_url: String,
+    livekit_api_url: String,
     livekit_key: String,
     livekit_secret: String,
     host_key: String,
@@ -190,7 +191,7 @@ async fn start_recording(State(cfg): State<Arc<Config>>, headers: HeaderMap, Jso
         ],
         "storage": { "s3": s3 }
     });
-    let url = format!("{}/twirp/livekit.Egress/StartEgress", livekit_http_url(&cfg.livekit_url));
+    let url = format!("{}/twirp/livekit.Egress/StartEgress", cfg.livekit_api_url.trim_end_matches('/'));
     let result = Client::new().post(url).bearer_auth(token).json(&request).send().await;
     match result {
         Ok(response) if response.status().is_success() => {
@@ -207,7 +208,7 @@ async fn stop_recording(State(cfg): State<Arc<Config>>, headers: HeaderMap, Json
     if !host_authorized(&headers, &cfg) { return fail(StatusCode::UNAUTHORIZED, "Host authentication failed."); }
     if body.egress_id.trim().is_empty() || body.egress_id.len() > 128 { return fail(StatusCode::BAD_REQUEST, "Invalid recording ID."); }
     let token = match recording_admin_token(&cfg) { Ok(t) => t, Err(_) => return fail(StatusCode::INTERNAL_SERVER_ERROR, "Could not authorize recording request.") };
-    let url = format!("{}/twirp/livekit.Egress/StopEgress", livekit_http_url(&cfg.livekit_url));
+    let url = format!("{}/twirp/livekit.Egress/StopEgress", cfg.livekit_api_url.trim_end_matches('/'));
     match Client::new().post(url).bearer_auth(token).json(&serde_json::json!({"egress_id":body.egress_id})).send().await {
         Ok(response) if response.status().is_success() => (StatusCode::OK, Json(serde_json::json!({"status":"stopping"}))).into_response(),
         Ok(response) => fail(StatusCode::BAD_GATEWAY, &format!("Recording service rejected stop request (HTTP {}).", response.status())),
@@ -263,6 +264,7 @@ async fn create_token(
 async fn main() {
     let cfg = Arc::new(Config {
         livekit_url: env::var("LIVEKIT_URL").expect("LIVEKIT_URL is required"),
+        livekit_api_url: env::var("LIVEKIT_API_URL").unwrap_or_else(|_| livekit_http_url(&env::var("LIVEKIT_URL").expect("LIVEKIT_URL is required"))),
         livekit_key: env::var("LIVEKIT_API_KEY").expect("LIVEKIT_API_KEY is required"),
         livekit_secret: env::var("LIVEKIT_API_SECRET").expect("LIVEKIT_API_SECRET is required"),
         host_key: env::var("QUDITALK_STUDIO_KEY").expect("QUDITALK_STUDIO_KEY is required"),
