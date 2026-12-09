@@ -5,7 +5,7 @@ use axum::{
     routing::{get, post},
     Json, Router,
 };
-use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
+use base64::{engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD}, Engine as _};
 use hmac::{Hmac, Mac};
 use jsonwebtoken::{encode, Algorithm, EncodingKey, Header};
 use reqwest::Client;
@@ -31,6 +31,9 @@ struct Config {
     recording_bucket: String,
     recording_access_key: String,
     recording_secret: String,
+    publish_token: Option<String>,
+    publish_repository: Option<String>,
+    publish_branch: String,
 }
 
 #[derive(Deserialize)]
@@ -44,6 +47,17 @@ struct RecordingRequest { room_name: String, consent_confirmed: bool }
 
 #[derive(Deserialize)]
 struct StopRecordingRequest { egress_id: String }
+
+#[derive(Deserialize)]
+struct PublishEpisodeRequest {
+    title: String,
+    video_url: String,
+    guest: Option<String>,
+    date: Option<String>,
+    detail: Option<String>,
+    poster: Option<String>,
+    feature: Option<bool>,
+}
 
 #[derive(Deserialize)]
 struct TokenRequest {
@@ -127,6 +141,108 @@ fn check_invite(token: &str, room: &str, secret: &[u8]) -> bool {
 }
 
 async fn health() -> &'static str { "ok" }
+
+fn public_https_url(value: &str) -> bool {
+    value.starts_with("https://") && value.len() <= 2048 && !value.chars().any(char::is_whitespace)
+}
+
+async fn publish_episode(
+    State(cfg): State<Arc<Config>>,
+    headers: HeaderMap,
+    Json(body): Json<PublishEpisodeRequest>,
+) -> Response {
+    if !host_authorized(&headers, &cfg) {
+        return fail(StatusCode::UNAUTHORIZED, "Host authentication failed.");
+    }
+    let title = body.title.trim();
+    if title.is_empty() || title.chars().count() > 120 || !public_https_url(&body.video_url) {
+        return fail(StatusCode::BAD_REQUEST, "A title (1–120 characters) and public HTTPS video URL are required.");
+    }
+    if body.guest.as_deref().is_some_and(|v| v.chars().count() > 120)
+        || body.date.as_deref().is_some_and(|v| v.chars().count() > 40)
+        || body.detail.as_deref().is_some_and(|v| v.chars().count() > 240)
+        || body.poster.as_deref().is_some_and(|v| !public_https_url(v))
+    {
+        return fail(StatusCode::BAD_REQUEST, "Episode metadata is too long or contains an invalid poster URL.");
+    }
+    let (Some(token), Some(repository)) = (&cfg.publish_token, &cfg.publish_repository) else {
+        return fail(StatusCode::SERVICE_UNAVAILABLE, "Episode publishing is not configured on this server.");
+    };
+    let api = format!("https://api.github.com/repos/{repository}/contents/quditalk/media.json");
+    let client = Client::new();
+    let base = client.get(&api)
+        .bearer_auth(token)
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "QudiTalk-Publisher")
+        .send().await;
+    let current = match base {
+        Ok(response) if response.status().is_success() => match response.json::<serde_json::Value>().await {
+            Ok(value) => value,
+            Err(_) => return fail(StatusCode::BAD_GATEWAY, "Could not read the episode manifest from GitHub."),
+        },
+        Ok(response) => return fail(StatusCode::BAD_GATEWAY, &format!("GitHub manifest read failed (HTTP {}).", response.status())),
+        Err(_) => return fail(StatusCode::BAD_GATEWAY, "Could not reach GitHub to read the episode manifest."),
+    };
+    let Some(sha) = current.get("sha").and_then(|v| v.as_str()) else {
+        return fail(StatusCode::BAD_GATEWAY, "GitHub did not return the manifest revision.");
+    };
+    let Some(encoded) = current.get("content").and_then(|v| v.as_str()) else {
+        return fail(StatusCode::BAD_GATEWAY, "GitHub did not return the manifest content.");
+    };
+    let compact = encoded.chars().filter(|c| !c.is_whitespace()).collect::<String>();
+    let decoded = match STANDARD.decode(compact) {
+        Ok(bytes) => bytes,
+        Err(_) => return fail(StatusCode::BAD_GATEWAY, "The stored episode manifest is not valid base64."),
+    };
+    let mut manifest: serde_json::Value = match serde_json::from_slice(&decoded) {
+        Ok(value) => value,
+        Err(_) => return fail(StatusCode::BAD_GATEWAY, "The stored episode manifest is not valid JSON."),
+    };
+    if !manifest.get("episodes").is_some_and(|v| v.is_array()) {
+        manifest["episodes"] = serde_json::json!([]);
+    }
+    let video_url = body.video_url.trim().to_string();
+    let episode = serde_json::json!({
+        "title": title,
+        "video_url": video_url,
+        "guest": body.guest.unwrap_or_default().trim(),
+        "date": body.date.unwrap_or_default().trim(),
+        "detail": body.detail.unwrap_or_default().trim(),
+        "poster": body.poster.unwrap_or_default().trim(),
+    });
+    let episodes = manifest["episodes"].as_array_mut().expect("episodes array was initialized");
+    if episodes.iter().any(|item| item.get("video_url").and_then(|v| v.as_str()) == Some(video_url.as_str())) {
+        return fail(StatusCode::CONFLICT, "This video URL is already in the episode archive.");
+    }
+    episodes.insert(0, episode.clone());
+    if body.feature.unwrap_or(false) {
+        manifest["featured"] = episode.clone();
+    }
+    let content = match serde_json::to_vec_pretty(&manifest) {
+        Ok(bytes) => STANDARD.encode(bytes),
+        Err(_) => return fail(StatusCode::INTERNAL_SERVER_ERROR, "Could not encode the updated episode manifest."),
+    };
+    let update = client.put(&api)
+        .bearer_auth(token)
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "QudiTalk-Publisher")
+        .json(&serde_json::json!({
+            "message": format!("Publish QudiTalk episode: {title}"),
+            "content": content,
+            "sha": sha,
+            "branch": cfg.publish_branch,
+        }))
+        .send().await;
+    match update {
+        Ok(response) if response.status().is_success() => {
+            let result = response.json::<serde_json::Value>().await.unwrap_or_default();
+            let commit_url = result.pointer("/commit/html_url").and_then(|v| v.as_str()).unwrap_or("");
+            (StatusCode::CREATED, Json(serde_json::json!({ "status": "published", "episode": episode, "commit_url": commit_url }))).into_response()
+        }
+        Ok(response) => fail(StatusCode::BAD_GATEWAY, &format!("GitHub rejected the episode publication (HTTP {}).", response.status())),
+        Err(_) => fail(StatusCode::BAD_GATEWAY, "Could not reach GitHub to publish the episode."),
+    }
+}
 
 async fn create_invite(
     State(cfg): State<Arc<Config>>,
@@ -275,6 +391,9 @@ async fn main() {
         recording_bucket: env::var("RECORDING_S3_BUCKET").unwrap_or_default(),
         recording_access_key: env::var("RECORDING_S3_ACCESS_KEY").unwrap_or_default(),
         recording_secret: env::var("RECORDING_S3_SECRET").unwrap_or_default(),
+        publish_token: env::var("QUDITALK_PUBLISH_GITHUB_TOKEN").ok(),
+        publish_repository: env::var("QUDITALK_PUBLISH_REPOSITORY").ok(),
+        publish_branch: env::var("QUDITALK_PUBLISH_BRANCH").unwrap_or_else(|_| "main".to_string()),
     });
     let cors = CorsLayer::new()
         .allow_origin(cfg.allowed_origin.parse::<axum::http::HeaderValue>().expect("invalid QUDITALK_ALLOWED_ORIGIN"))
@@ -286,6 +405,7 @@ async fn main() {
         .route("/api/token", post(create_token))
         .route("/api/recording/start", post(start_recording))
         .route("/api/recording/stop", post(stop_recording))
+        .route("/api/episodes/publish", post(publish_episode))
         .with_state(cfg)
         .layer(cors);
     let address = env::var("QUDITALK_BIND").unwrap_or_else(|_| "0.0.0.0:8080".to_string());
