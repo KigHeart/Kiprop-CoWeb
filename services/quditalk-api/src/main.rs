@@ -171,21 +171,26 @@ async fn start_recording(State(cfg): State<Arc<Config>>, headers: HeaderMap, Jso
     });
     let request = serde_json::json!({
         "room_name": body.room_name,
-        "layout": "speaker",
-        "file_outputs": [{
-            "file_type": "MP4",
-            "filepath": "quditalk/{room_name}/{time}.mp4",
-            "s3": s3
-        }],
-        "segment_outputs": [{
-            "filename_prefix": "quditalk/{room_name}/live",
-            "playlist_name": "archive.m3u8",
-            "live_playlist_name": "live.m3u8",
-            "segment_duration": 2,
-            "s3": s3
-        }]
+        "template": { "layout": "speaker" },
+        "outputs": [
+            {
+                "file": {
+                    "filepath": "quditalk/{room_name}/{time}.mp4",
+                    "file_type": "MP4"
+                }
+            },
+            {
+                "segments": {
+                    "filename_prefix": "quditalk/{room_name}/live",
+                    "playlist_name": "archive.m3u8",
+                    "live_playlist_name": "live.m3u8",
+                    "segment_duration": 2
+                }
+            }
+        ],
+        "storage": { "s3": s3 }
     });
-    let url = format!("{}/twirp/livekit.Egress/StartRoomCompositeEgress", livekit_http_url(&cfg.livekit_url));
+    let url = format!("{}/twirp/livekit.Egress/StartEgress", livekit_http_url(&cfg.livekit_url));
     let result = Client::new().post(url).bearer_auth(token).json(&request).send().await;
     match result {
         Ok(response) if response.status().is_success() => {
