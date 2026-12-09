@@ -6,6 +6,7 @@ QudiTalk is the τQDhub video and live-conversation platform. The public Watch p
 - Public 16:9 broadcast player and live indicator driven by media.json.
 - Episode archive driven by a simple JSON catalogue.
 - Private browser studio with host/guest room joining, camera, microphone, remote participant video and screen sharing.
+- In-browser graphics desk for guest lower-thirds, episode title cards and topic cards, with transparent-free PNG export.
 - Guest invitation links scoped to a room name.
 - No fabricated live stream, guest or episode is shown when media is not configured.
 
