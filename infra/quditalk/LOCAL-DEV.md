@@ -24,7 +24,7 @@ In a second PowerShell window, from the repository root:
 py -m http.server 4173
 ```
 
-Open `http://localhost:4173/quditalk/studio/`. Use the local studio key from `.env.local`. Create a room and join as host. Use **Copy guest invitation** and open it in a second browser profile or another device on the same network (for another device, change the site/API host binding and allowed origin first; this default is loopback-only).
+Open `http://localhost:4173/quditalk/studio/`. In the Studio API endpoint field enter `http://localhost:8080/api/token`; use the local studio key from `.env.local`. Create a room and join as host. Use **Copy guest invitation** and open it in a second browser profile or another device on the same network (for another device, change the site/API host binding and allowed origin first; this default is loopback-only).
 
 - API health: `http://localhost:8080/health`
 - LiveKit WebSocket: `ws://localhost:7880`
