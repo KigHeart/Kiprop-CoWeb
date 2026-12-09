@@ -31,5 +31,11 @@ jobs:
           workspaces: services/quditalk-api
       - name: Lint
         run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Check QudiTalk browser scripts
+        working-directory: .
+        run: |
+          node --check quditalk/assets/quditalk-studio.js
+          node --check quditalk/assets/quditalk-watch.js
+          node --check quditalk/assets/quditalk-graphics.js
       - name: Test and compile
         run: cargo test --all-targets
