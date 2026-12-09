@@ -670,3 +670,28 @@ math,
   .quditalk-back { margin: 26px 0 38px; }
   .quditalk-topics { grid-template-columns: 1fr; }
 }
+
+/* τQDhub archival parchment + deep royal-blue manuscript */
+:root{--paper:#cda66e;--ink:#142653;--muted:#526184;--green:#172f70;--royal:#172f70;--panel:#d9b985;--serif:"Palatino Linotype","Book Antiqua",Georgia,serif;--mono:"Palatino Linotype","Book Antiqua",Georgia,serif}
+html{background:#9a7145;scroll-behavior:smooth}
+body{color:var(--royal);background-color:#cda66e;background-image:radial-gradient(ellipse at 50% 12%,rgba(255,239,198,.62),transparent 58%),radial-gradient(ellipse at 8% 48%,rgba(112,66,28,.22),transparent 46%),radial-gradient(ellipse at 92% 76%,rgba(117,72,34,.18),transparent 44%),repeating-linear-gradient(4deg,rgba(87,52,24,.035) 0 1px,transparent 1px 5px),repeating-linear-gradient(94deg,rgba(255,244,211,.07) 0 1px,transparent 1px 7px),linear-gradient(105deg,#b98c55 0%,#e1c18b 19%,#d3ae78 50%,#e4c58f 78%,#b98b54 100%);background-attachment:fixed;font-family:var(--serif)}
+.page{max-width:1500px}
+.page::before{background:radial-gradient(ellipse at 50% 8%,rgba(255,242,211,.32),transparent 62%),radial-gradient(ellipse at 0% 50%,rgba(105,61,29,.10),transparent 52%),radial-gradient(ellipse at 100% 86%,rgba(105,61,29,.10),transparent 52%)}
+.wordmark,.wordmark:hover,.hero h1,.info-item h2,.contact-link,.systems-list dt,.quditalk-kicker,.quditalk-label,.quditalk-main h2,.quditalk-open,.card-index,.card-open,.footer,.detail-topline,.topic-detail>h2,.detail-body h3,.research-line>span,.equation-heading>span,.equation-sources>span,.equation-sources a,.quditalk-back,.quditalk-page-kicker,.quditalk-page h1,.quditalk-premiere span,.quditalk-copy h2,.research-nav,.research-kicker,.research-section h2,.research-aside h2,.research-aside a:hover,.research-equation .eq-label,.research-track-grid article>span,.research-table th,.resource-topline,.resource-heading>span,.resource-heading>a,.resource-index,.resource-open,.video-feature b,.animation-feature b,.direction-strip>span{color:var(--royal)!important}
+.statement,.concept,.topic-detail,.resource-card,.video-feature,.animation-feature,.research-track-grid article,.research-figure{background:linear-gradient(135deg,rgba(247,224,183,.78),rgba(213,174,116,.72))!important;border-color:rgba(111,73,36,.32)!important;border-radius:3px 13px 4px 11px!important;box-shadow:0 13px 30px rgba(70,43,20,.18),inset 0 1px 0 rgba(255,244,216,.65)!important;backdrop-filter:none!important}
+.statement p,.concept p,.quditalk-description,.quditalk-copy p,.detail-lead,.detail-body,.research-hero p,.research-section p,.research-section li,.research-aside a,.research-table td,.resource-intro,.resource-card p,.direction-strip p{color:#28385e}
+.quditalk,.quditalk-hero,.quditalk-premiere,.quditalk-topics,.quditalk-signoff,.research-hero,.research-footer,.research-aside,.research-references,.equation-entry,.equation-sources,.footer{border-color:rgba(75,52,31,.34)!important}
+.concept:hover,.resource-card:hover{background:#e7c995!important}
+.equation,.equation-formula,[role=math],math,.katex,.katex .mord,.katex .minner,.MathJax,.MathJax_Display,.research-equation .formula{color:var(--royal)!important}
+.equation-formula,.research-equation{background:rgba(174,132,76,.22)!important;border-left-color:var(--royal)!important}
+.research-line,.research-note,.direction-strip{background:rgba(183,143,88,.22)!important;border-left-color:var(--royal)!important}
+svg [stroke="#168b4b"],svg [stroke="#087a3a"]{stroke:var(--royal)!important}
+svg [fill="#168b4b"],svg [fill="#087a3a"],svg [fill="#0d5a31"]{fill:var(--royal)!important}
+svg [stroke="#315f45"],svg [stroke="#47734e"],svg [stroke="#64806a"]{stroke:#34466e!important}
+svg [fill="#315f45"]{fill:#1a2d5c!important}
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:parchment-unfurl .65s cubic-bezier(.2,.75,.25,1) both;transform-origin:top center}
+::view-transition-old(root){animation:parchment-recede .18s ease-in both}
+@keyframes parchment-unfurl{from{opacity:0;clip-path:inset(0 0 92% 0);transform:translateY(-12px) scaleY(.985)}to{opacity:1;clip-path:inset(0);transform:translateY(0) scaleY(1)}}
+@keyframes parchment-recede{to{opacity:.82;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root),::view-transition-old(root){animation:none}}
