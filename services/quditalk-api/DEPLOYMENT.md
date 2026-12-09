@@ -63,3 +63,13 @@ The host enters the API endpoint and host key in Studio, then chooses **Copy gue
 - [ ] MP4 and HLS outputs are confirmed in storage after stopping a test recording.
 - [ ] HLS playback works in Chrome/Firefox via hls.js and Safari native HLS.
 - [ ] Public episode is only added to the manifest after review.
+
+## Publish episodes from Studio
+
+The host-only **Publish a conversation** panel writes the reviewed episode into `quditalk/media.json` through the GitHub Contents API. Configure these variables on the API service:
+
+- `QUDITALK_PUBLISH_GITHUB_TOKEN`: fine-grained GitHub token scoped to this repository with **Contents: Read and write**. Store it as a server secret; never place it in browser code or commit it.
+- `QUDITALK_PUBLISH_REPOSITORY=KigHeart/Kiprop-CoWeb`
+- `QUDITALK_PUBLISH_BRANCH=main`
+
+The host enters the public HTTPS MP4 URL and episode metadata in Studio. The API checks the host key, validates the metadata, rejects duplicate video URLs, and commits the manifest update. If the token is absent, publishing remains disabled by the API with a clear configuration error. The MP4 and poster must already be hosted at public HTTPS URLs; this endpoint publishes metadata, not video uploads.
