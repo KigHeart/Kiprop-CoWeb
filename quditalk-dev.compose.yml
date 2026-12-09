@@ -1,0 +1,77 @@
+name: quditalk-local
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - quditalk-redis:/data
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: ["--config", "/etc/livekit.yaml"]
+    volumes:
+      - ./infra/quditalk/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7880:7880/tcp"
+      - "7881:7881/tcp"
+      - "50000-50100:50000-50100/udp"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  egress:
+    image: livekit/egress:latest
+    environment:
+      EGRESS_CONFIG_FILE: /etc/egress.yaml
+    volumes:
+      - ./infra/quditalk/egress.yaml:/etc/egress.yaml:ro
+    depends_on:
+      - livekit
+      - redis
+    shm_size: 1gb
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin-change-this-local-only
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - quditalk-media:/data
+    restart: unless-stopped
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      until mc alias set local http://minio:9000 minioadmin minioadmin-change-this-local-only; do
+        echo "Waiting for MinIO...";
+        sleep 2;
+      done;
+      mc mb --ignore-existing local/quditalk-media;
+    restart: "no"
+
+  api:
+    build:
+      context: ./services/quditalk-api
+      dockerfile: Dockerfile
+    env_file:
+      - .env.local
+    ports:
+      - "8080:8080"
+    depends_on:
+      - livekit
+      - minio-init
+    restart: unless-stopped
+
+volumes:
+  quditalk-redis:
+  quditalk-media:
