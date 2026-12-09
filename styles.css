@@ -147,6 +147,77 @@ a:hover { color: var(--green); }
   line-height: 1.55;
   text-align: center;
 }
+/* QudiTalk — editorial feature section */
+.quditalk {
+  width: min(100%, 920px);
+  margin: 58px auto 0;
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 34px;
+  align-items: center;
+  border-top: 1px solid rgba(90,75,48,.24);
+  border-bottom: 1px solid rgba(90,75,48,.24);
+  background: rgba(255,255,255,.20);
+}
+.quditalk-kicker, .quditalk-label {
+  color: var(--green);
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.quditalk-main h2 {
+  margin: 10px 0 8px;
+  color: var(--green);
+  font-size: clamp(27px, 3.4vw, 38px);
+  line-height: 1.15;
+  font-weight: 400;
+}
+.quditalk-lead {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.6;
+}
+.quditalk-description {
+  max-width: 650px;
+  margin: 12px 0 0;
+  color: #716956;
+  font: 11px/1.8 var(--mono);
+}
+.quditalk-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(90,75,48,.22);
+}
+.quditalk-meta strong {
+  color: var(--ink);
+  font: 12px/1.6 var(--mono);
+  font-weight: 400;
+}
+.quditalk-host {
+  margin-top: 8px;
+  color: var(--muted);
+  font: 10px/1.7 var(--mono);
+}
+@media (max-width: 700px) {
+  .quditalk {
+    margin-top: 42px;
+    padding: 24px 0;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .quditalk-meta {
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(90,75,48,.22);
+  }
+}
+
 .engineering-concepts {
   width: min(100%, 920px);
   margin: 72px auto 0;
