@@ -86,3 +86,11 @@
 .direction-strip p{margin:9px 0 0;color:#514a3c;font-size:12px;line-height:1.7;max-width:850px}
 @media(max-width:760px){.resource-topline{flex-direction:column}.resource-grid,.code-grid,.watch-grid{grid-template-columns:1fr}.video-feature,.animation-feature{min-height:120px}.resource-card{min-height:unset}.resource-heading{align-items:center}.resource-heading h3{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.motion-mark i{animation:none}.resource-card{transition:none}}
+
+/* τQDhub parchment manuscript overrides */
+.research-nav,.research-kicker,.research-section h2,.research-aside h2,.research-aside a:hover,.research-equation .eq-label,.research-track-grid article>span,.research-table th,.research-references a{color:#172f70}
+.research-hero p,.research-section p,.research-section li,.research-aside a,.research-table td,.research-equation p{color:#28385e}
+.research-equation{background:rgba(174,132,76,.22);border-left-color:#172f70}
+.research-equation .formula{color:#172f70}
+.research-note{background:rgba(183,143,88,.22);border-left-color:#172f70}
+.research-figure,.research-track-grid article{background:linear-gradient(135deg,rgba(247,224,183,.78),rgba(213,174,116,.72));border-color:rgba(111,73,36,.32);box-shadow:0 13px 30px rgba(70,43,20,.18)}
