@@ -13,7 +13,7 @@ This stack is for local integration testing only. It uses development credential
 From the repository root in PowerShell:
 
 ```powershell
-.scriptsquditalk-dev.ps1
+.\scripts\quditalk-dev.ps1
 ```
 
 The first run creates an ignored `.env.local` from `.env.local.example` and builds/starts Redis, LiveKit, LiveKit Egress, MinIO and the Rust API.
