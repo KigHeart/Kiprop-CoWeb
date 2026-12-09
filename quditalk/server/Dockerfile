@@ -1,0 +1,11 @@
+FROM rust:1.85-bookworm AS build
+WORKDIR /app
+COPY Cargo.toml .
+COPY src ./src
+RUN cargo build --release
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=build /app/target/release/quditalk-studio-api /usr/local/bin/quditalk-studio-api
+EXPOSE 8080
+CMD ["quditalk-studio-api"]
