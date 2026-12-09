@@ -20,6 +20,19 @@ if ($LASTEXITCODE -ne 0) {
     throw "Docker Compose failed. Inspect with: docker compose --env-file .env.local -f quditalk-dev.compose.yml logs"
 }
 
+Write-Host "Waiting briefly for the API health endpoint..."
+$Healthy = $false
+for ($Attempt = 0; $Attempt -lt 20; $Attempt++) {
+    try {
+        $Health = Invoke-RestMethod -Uri "http://localhost:8080/health" -TimeoutSec 2
+        if ($Health -eq "ok") { $Healthy = $true; break }
+    } catch { }
+    Start-Sleep -Seconds 2
+}
+if (-not $Healthy) {
+    Write-Warning "API did not become healthy within 40 seconds. Inspect: docker compose --env-file .env.local -f quditalk-dev.compose.yml logs api livekit"
+}
+
 Write-Host ""
 Write-Host "QudiTalk services requested."
 Write-Host "API health:  http://localhost:8080/health"
