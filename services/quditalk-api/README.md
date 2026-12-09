@@ -17,3 +17,8 @@ Room names are restricted to 64 ASCII letters, digits, hyphens and underscores. 
 
 ## Important
 This service issues room-join tokens; it does not itself run the LiveKit media server, Egress, recording storage, HLS distribution or episode publishing. Deploy and configure those services separately. Do not put secrets in the static site or commit a real `.env`.
+
+## Recording controls
+The host Studio can start/stop a composite room recording after the consent checkbox is confirmed. The API uses LiveKit Egress and writes an MP4 master plus segmented HLS outputs to the configured S3-compatible bucket. Set `RECORDING_S3_ENDPOINT`, `RECORDING_S3_REGION`, `RECORDING_S3_BUCKET`, `RECORDING_S3_ACCESS_KEY`, and `RECORDING_S3_SECRET`. Leave endpoint empty only for AWS S3. The bucket/CDN must permit public read (or be fronted by a signed playback service) for public playback; never expose bucket write credentials.
+
+LiveKit Egress must be deployed and enabled, and the API key must be allowed to invoke Egress. Egress requires the room-record grant. The start route creates a speaker-layout MP4 and a rolling HLS playlist; the stop route requests termination. Verify final Egress status and object availability before publishing URLs to `quditalk/media.json`.
