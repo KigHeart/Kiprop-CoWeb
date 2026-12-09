@@ -275,7 +275,7 @@ async fn main() {
         recording_secret: env::var("RECORDING_S3_SECRET").unwrap_or_default(),
     });
     let cors = CorsLayer::new()
-        .allow_origin(cfg.allowed_origin.parse().expect("invalid QUDITALK_ALLOWED_ORIGIN"))
+        .allow_origin(cfg.allowed_origin.parse::<axum::http::HeaderValue>().expect("invalid QUDITALK_ALLOWED_ORIGIN"))
         .allow_methods([Method::GET, Method::POST, Method::OPTIONS])
         .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION, "x-studio-key".parse().unwrap()]);
     let app = Router::new()
