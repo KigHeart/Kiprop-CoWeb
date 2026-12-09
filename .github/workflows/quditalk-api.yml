@@ -5,10 +5,20 @@ on:
     branches: [main]
     paths:
       - "services/quditalk-api/**"
+      - "quditalk-dev.compose.yml"
+      - "infra/quditalk/**"
+      - "scripts/quditalk-dev.ps1"
+      - "quditalk/assets/**"
+      - ".env.local.example"
       - ".github/workflows/quditalk-api.yml"
   pull_request:
     paths:
       - "services/quditalk-api/**"
+      - "quditalk-dev.compose.yml"
+      - "infra/quditalk/**"
+      - "scripts/quditalk-dev.ps1"
+      - "quditalk/assets/**"
+      - ".env.local.example"
       - ".github/workflows/quditalk-api.yml"
   workflow_dispatch:
 
@@ -37,5 +47,10 @@ jobs:
           node --check quditalk/assets/quditalk-studio.js
           node --check quditalk/assets/quditalk-watch.js
           node --check quditalk/assets/quditalk-graphics.js
+      - name: Validate local Docker Compose stack
+        working-directory: .
+        run: |
+          cp .env.local.example .env.local
+          docker compose --env-file .env.local -f quditalk-dev.compose.yml config --quiet
       - name: Test and compile
         run: cargo test --all-targets
