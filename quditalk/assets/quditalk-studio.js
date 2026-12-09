@@ -269,7 +269,7 @@ $("leave-room").addEventListener("click", async () => {
 
 
 $("publish-episode").addEventListener("click", async () => {
-  const endpoint = $("api-endpoint").value.trim().replace(/\\/api\\/token\\/?$/, "/api/episodes/publish");
+  const endpoint = $("api-endpoint").value.trim().replace(/\/api\/token\/?$/, "/api/episodes/publish");
   const title = $("publish-title").value.trim();
   const videoUrl = $("publish-video-url").value.trim();
   if (!endpoint || !title || !videoUrl) {
