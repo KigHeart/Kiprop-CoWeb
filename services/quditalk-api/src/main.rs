@@ -39,12 +39,21 @@ struct InviteRequest { room_name: String }
 struct InviteResponse { invite_token: String, expires_at: u64 }
 
 #[derive(Deserialize)]
+struct RecordingRequest { room_name: String, consent_confirmed: bool }
+
+#[derive(Deserialize)]
+struct StopRecordingRequest { egress_id: String }
+
+#[derive(Deserialize)]
 struct TokenRequest {
     room_name: String,
     participant_name: String,
     role: String,
     invite_token: Option<String>,
 }
+
+#[derive(Serialize)]
+struct RecordingResponse { egress_id: String, status: String }
 
 #[derive(Serialize)]
 struct TokenResponse { server_url: String, participant_token: String }
@@ -58,6 +67,13 @@ struct VideoGrant {
     can_subscribe: bool,
     can_publish_data: bool,
 }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct RecordGrant { room_record: bool }
+
+#[derive(Serialize)]
+struct RecordClaims { iss: String, sub: String, nbf: u64, exp: u64, video: RecordGrant }
 
 #[derive(Serialize)]
 struct Claims {
