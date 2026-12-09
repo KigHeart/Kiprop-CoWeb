@@ -1,4 +1,4 @@
-import { Room, RoomEvent, Track, createLocalTracks } from "https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/dist/livekit-client.esm.mjs";
+import { Room, RoomEvent, createLocalTracks } from "https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/dist/livekit-client.esm.mjs";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const inviteToken = params.get("invite");
@@ -14,7 +14,7 @@ function api(path, body, auth = true) {
 function addParticipantTile(identity,name,track,isLocal=false) {
  const grid=$("participant-grid"); let tile=document.querySelector('[data-identity="'+CSS.escape(identity)+'"]');
  if(!tile){tile=document.createElement("div");tile.className="participant";tile.dataset.identity=identity;const label=document.createElement("span");label.className="name";label.textContent=name||identity;tile.append(label);grid.append(tile);$("stage-empty").hidden=true;}
- if(track){const video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=isLocal;track.attach(video);tile.querySelector("video")?.remove();tile.prepend(video);tile._track=track;}
+ if(track){if(track.kind==="video"){const video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=isLocal;track.attach(video);tile.querySelector("video")?.remove();tile.prepend(video);}else if(track.kind==="audio"){const audio=track.attach();audio.autoplay=true;audio.style.display="none";tile.append(audio);}tile._track=track;}
 }
 function removeParticipantTile(identity){document.querySelector('[data-identity="'+CSS.escape(identity)+'"]')?.remove();if(!$("participant-grid").querySelector(".participant"))$("stage-empty").hidden=false;}
 async function connectRoom() {
@@ -24,7 +24,7 @@ async function connectRoom() {
  const token=await api("/api/token",payload,!guestMode);
  room=new Room({adaptiveStream:true,dynacast:true});
  room.on(RoomEvent.TrackSubscribed,(track,publication,participant)=>addParticipantTile(participant.identity,participant.name,track,false));
- room.on(RoomEvent.TrackUnsubscribed,(track,publication,participant)=>{track.detach().forEach(el=>el.remove());});
+ room.on(RoomEvent.TrackUnsubscribed,(track,publication,participant)=>{track.detach().forEach(el=>el.remove());if(track.kind==="video")removeParticipantTile(participant.identity);});
  room.on(RoomEvent.ParticipantDisconnected,p=>removeParticipantTile(p.identity));
  room.on(RoomEvent.Disconnected,()=>{$("connection-state").textContent="DISCONNECTED";$("room-state").textContent="DISCONNECTED";});
  await room.connect(token.server_url,token.participant_token);
