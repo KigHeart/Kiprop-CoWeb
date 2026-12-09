@@ -1,6 +1,6 @@
 # QudiTalk broadcast platform
 
-QudiTalk is the τQDhub video and live-conversation platform. The public Watch page is hosted with the static site; the private Studio connects to a separately hosted LiveKit media server through a token API.
+QudiTalk is the τQDhub video and live-conversation platform. The public Watch page is hosted with the static site. Your unlinked private production entry at `/quditalk/host/` connects to a separately hosted LiveKit media server through a token API. The host key is required for privileged API operations; the static HTML route itself is not an authentication boundary.
 
 ## Included now
 - Public 16:9 broadcast player and live indicator driven by media.json.
