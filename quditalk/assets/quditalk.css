@@ -13,3 +13,29 @@
 .host-workspace .studio-next{margin-top:32px}
 #host-access-link{color:var(--muted)}
 #host-access-link:hover{color:var(--green)}
+
+/* τQDhub archival parchment + deep royal blue — same theme as the home page (styles.css) */
+:root{--paper:#cda66e;--ink:#142653;--muted:#4a5878;--green:#172f70;--royal:#172f70;--line:rgba(75,52,31,.34);--mono:"Palatino Linotype","Book Antiqua",Georgia,serif}
+html{background:#9a7145}
+body{color:var(--royal);background-color:#cda66e;background-image:radial-gradient(ellipse at 50% 12%,rgba(255,239,198,.62),transparent 58%),radial-gradient(ellipse at 8% 48%,rgba(112,66,28,.22),transparent 46%),radial-gradient(ellipse at 92% 76%,rgba(117,72,34,.18),transparent 44%),repeating-linear-gradient(4deg,rgba(87,52,24,.035) 0 1px,transparent 1px 5px),repeating-linear-gradient(94deg,rgba(255,244,211,.07) 0 1px,transparent 1px 7px),linear-gradient(105deg,#b98c55 0%,#e1c18b 19%,#d3ae78 50%,#e4c58f 78%,#b98b54 100%);background-attachment:fixed;font-family:var(--mono)}
+.qt-mark,.qt-header nav .active,.eyebrow,.qt-intro h1,.qt-footer a,.episode-thumb{color:var(--royal)}
+.qt-mark{font-family:var(--mono);font-weight:700}
+.qt-header nav .active{border-bottom-color:var(--royal)}
+.qt-header nav a:hover,#host-access-link:hover{color:var(--royal)}
+.qt-intro h1 span{color:var(--ink)}
+.dek,.qt-screen-caption,.qt-empty-note,.episode-card small,.qt-footer,.qt-live-state,.qt-count{color:#28385e}
+.qt-section-head h2,.episode-card strong{color:var(--royal)}
+.qt-header,.qt-screen-section,.qt-episodes,.qt-footer,.qt-empty-note{border-color:rgba(75,52,31,.34)}
+.qt-screen,.qt-screen video{background:#0f1f4d}
+.qt-screen{border-radius:3px 13px 4px 11px;box-shadow:0 13px 30px rgba(70,43,20,.22)}
+.qt-screen video:not([data-source]){visibility:hidden}
+.qt-play-mark{color:#e7d7b0;border-color:#e7d7b088}
+.qt-screen-empty{color:#f3e6c4}
+.qt-screen-empty span:last-child{color:#d9c9a2}
+.episode-thumb{background:rgba(247,224,183,.6);border:1px solid rgba(111,73,36,.32)}
+.qt-live-state i{background:#7a6a4c}
+.qt-live-state.is-live{color:#9c2420}
+.eyebrow,.qt-live-state,.qt-count{font-size:11px}
+.qt-header nav,.qt-screen-caption,.qt-footer,.episode-card small,.qt-empty-note{font-size:13px}
+.qt-screen-empty span:last-child{font-size:13px}
+.episode-card strong{font-size:15px}
