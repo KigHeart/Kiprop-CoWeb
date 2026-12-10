@@ -695,3 +695,30 @@ svg [fill="#315f45"]{fill:#1a2d5c!important}
 @keyframes parchment-unfurl{from{opacity:0;clip-path:inset(0 0 92% 0);transform:translateY(-12px) scaleY(.985)}to{opacity:1;clip-path:inset(0);transform:translateY(0) scaleY(1)}}
 @keyframes parchment-recede{to{opacity:.82;transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){::view-transition-new(root),::view-transition-old(root){animation:none}}
+
+/* Home page: larger small text, clickable programme list, footer, smoother mobile scroll. Scoped to .home so research pages are unchanged. */
+.home .info-item h2{font-size:12px}
+.home .contact-link,.home .info-value{font-size:14px}
+.home .systems-list{gap:8px}
+.home .systems-list div{grid-template-columns:30px minmax(0,1fr)}
+.home .systems-list dt{font-size:12px}
+.home .systems-list dd{font-size:13px}
+.home .systems-list dd a{color:inherit;border-bottom:1px solid transparent;transition:border-color .15s,color .15s}
+.home .systems-list dd a:hover{color:var(--royal);border-bottom-color:currentColor}
+.home .quditalk-kicker,.home .quditalk-label{font-size:11px}
+.home .quditalk-description{font-size:14px;line-height:1.7}
+.home .quditalk-meta strong{font-size:14px}
+.home .quditalk-host,.home .quditalk-open{font-size:12px}
+.home .card-index{font-size:11px}
+.home .concept h3{font-size:15px}
+.home .concept p{font-size:13px}
+.home .card-open{font-size:12px}
+.home .footer{width:min(100%,920px);margin-top:72px;gap:12px 24px;flex-wrap:wrap;font-size:12px}
+.home .footer a{border-bottom:1px solid transparent}
+.home .footer a:hover{border-bottom-color:currentColor}
+@media(max-width:700px){
+  body.home{background-attachment:scroll}
+  .home .concept h3{font-size:13px}
+  .home .concept p{font-size:12px}
+  .home .systems-list dd{font-size:12px}
+}

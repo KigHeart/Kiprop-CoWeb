@@ -39,3 +39,9 @@ body{color:var(--royal);background-color:#cda66e;background-image:radial-gradien
 .qt-header nav,.qt-screen-caption,.qt-footer,.episode-card small,.qt-empty-note{font-size:13px}
 .qt-screen-empty span:last-child{font-size:13px}
 .episode-card strong{font-size:15px}
+
+/* Premiere notification link + smoother mobile scroll */
+.qt-notify{margin:22px 0 0;font-size:14px}
+.qt-notify a{color:var(--royal);border-bottom:1px solid rgba(23,47,112,.45);padding-bottom:2px}
+.qt-notify a:hover{border-bottom-color:var(--royal)}
+@media(max-width:700px){body{background-attachment:scroll}.qt-header nav{font-size:12px;gap:12px}}
