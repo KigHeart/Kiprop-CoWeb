@@ -3,71 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eee5cf">
+  <meta name="theme-color" content="#f6f1e5">
   <meta name="description" content="τQDhub: topological quantum materials, measurement-only computation and quantum information.">
   <meta property="og:title" content="τQDhub">
   <meta property="og:description" content="Topological quantum matter, information and computation.">
   <meta property="og:type" content="website">
   <title>τQDhub</title>
-  <link rel="icon" href="favicon.svg?v=20261207b" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261209-scroll">
+  <link rel="icon" href="favicon.svg?v=20261210" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css?v=20261210">
 </head>
 <body>
-  <main class="page" id="top">
-    <header class="brand">
-      <a class="wordmark" href="#top" aria-label="tauQDhub">τQDhub<sup class="copyright" aria-hidden="true">©</sup></a>
+  <div class="wrap" id="top">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="τQDhub home">τQDhub<sup aria-hidden="true">©</sup></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#research">Research</a>
+        <a href="quditalk/">QudiTalk</a>
+        <a href="mailto:yeqoen@outlook.com">Contact</a>
+      </nav>
     </header>
 
-    <section class="hero" aria-label="Introduction">
-      <h1>Topological Quantum Data.</h1>
-    </section>
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <p class="eyebrow">Research hub · Kenya</p>
+        <h1>Topological Quantum Data.</h1>
+        <p class="lead">We study the materials, mathematical structures and computational methods needed to build quantum technologies protected by topology.</p>
+      </section>
 
-    <section class="info" aria-label="Hub information">
-      <div class="info-item">
-        <h2>Contact</h2>
-        <a class="contact-link" href="mailto:yeqoen@outlook.com">yeqoen@outlook.com <span>↗</span></a>
-      </div>
-      <div class="info-item systems-item">
-        <h2>Research programme</h2>
-        <dl class="systems-list">
-          <div><dt>01</dt><dd>Topological quantum materials</dd></div>
-          <div><dt>02</dt><dd>Measurement-only computation</dd></div>
-          <div><dt>03</dt><dd>Multipartite topological entanglement</dd></div>
-          <div><dt>04</dt><dd>Topological quantum deep learning</dd></div>
-          <div><dt>05</dt><dd>Topological quantum photonics</dd></div>
-          <div><dt>06</dt><dd>Topological quantum key distribution</dd></div>
-          <div><dt>07</dt><dd>Quantum language engineering</dd></div>
-        </dl>
-      </div>
-      <div class="info-item">
-        <h2>Location</h2>
-        <p class="info-value">Kenya</p>
-      </div>
-    </section>
+      <a class="feature" href="quditalk/" aria-labelledby="quditalk-title">
+        <div class="feature-main">
+          <p class="eyebrow">A τQDhub conversation series</p>
+          <h2 id="quditalk-title">QudiTalk</h2>
+          <p class="feature-lead">Deep-tech, one-on-one conversations with people shaping the quantum industry.</p>
+          <p class="feature-text">Researchers, engineers, founders and practitioners. The ideas, technologies and hard problems moving quantum science towards real-world systems.</p>
+          <span class="feature-cta">Discover the show <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="feature-meta">
+          <span class="label">Premiere</span>
+          <strong>First week of January 2027</strong>
+          <span class="host">Hosted by Kiprop Yego from τQDhub</span>
+        </div>
+      </a>
 
-    <section class="statement">
-      <h2>τQDhub</h2>
-      <p>We study the materials, mathematical structures and computational methods needed to build quantum technologies protected by topology.</p>
-    </section>
-
-    <a class="quditalk" href="quditalk/" aria-labelledby="quditalk-title">
-      <div class="quditalk-main">
-        <span class="quditalk-kicker">A τQDhub conversation series</span>
-        <h2 id="quditalk-title">QudiTalk</h2>
-        <p class="quditalk-lead">Deep-tech, one-on-one conversations with people shaping the quantum industry.</p>
-        <p class="quditalk-description">Researchers, engineers, founders and practitioners. The ideas, technologies and hard problems moving quantum science towards real-world systems.</p>
-        <span class="quditalk-open">Discover the show <span aria-hidden="true">↗</span></span>
-      </div>
-      <div class="quditalk-meta">
-        <span class="quditalk-label">Premiere</span>
-        <strong>First week of January 2027</strong>
-        <span class="quditalk-host">Hosted by Kiprop Yego<br>from τQDhub</span>
-      </div>
-    </a>
-
-    <section class="engineering-concepts" aria-label="Research areas">
+      <section class="section" id="research" aria-labelledby="research-title">
+        <div class="section-head">
+          <h2 id="research-title">Research programme</h2>
+        </div>
+        <div class="research-grid">
       <a class="concept" href="research/materials/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Layered kagome topological material with atomic lattice, step edge and spectroscopic edge-state signal">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Layered kagome topological material with atomic lattice, step edge and spectroscopic edge-state signal">
 <defs><linearGradient id="matg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7ead8"/><stop offset="1" stop-color="#a7c9ad"/></linearGradient></defs>
 <g stroke="#315f45" stroke-width="1.2" fill="url(#matg)">
 <path d="M28 82 176 28 325 82 177 137Z"/><path d="M28 82v91l149 55v-91Z" fill="#b4cdb3"/><path d="M177 137v91l148-55V82Z" fill="#7ea98a"/>
@@ -83,14 +68,18 @@
 <g fill="#315f45" font-family="Courier New,monospace" font-size="10"><text x="30" y="244">KAGOME / LAYERED HOST</text><text x="355" y="19">EDGE SPECTRUM</text><text x="508" y="225" text-anchor="end">k</text><text x="354" y="42">E</text></g>
 <path d="M325 82H344" stroke="#168b4b" stroke-width="1.5" stroke-dasharray="2 3"/>
 </svg>
-        <span class="card-index">01 / MATERIALS</span>
-        <h3>Topological quantum materials</h3>
-        <p>Hosts, defects and interfaces for quantum information.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">01 / MATERIALS</span>
+          <h3>Topological quantum materials</h3>
+          <p>Hosts, defects and interfaces for quantum information.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
 
       <a class="concept" href="research/tqc/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Measurement-only anyon protocol showing ancilla preparation, sequential joint-charge measurements and feed-forward correction">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Measurement-only anyon protocol showing ancilla preparation, sequential joint-charge measurements and feed-forward correction">
 <g stroke="#315f45" stroke-width="1.3" fill="none"><path d="M45 58V204M105 58V204M165 58V204M225 58V204M285 58V204M345 58V204M405 58V204M465 58V204" opacity=".24"/></g>
 <g fill="#dce8d6" stroke="#315f45" stroke-width="1.5"><circle cx="45" cy="88" r="12"/><circle cx="105" cy="88" r="12"/><circle cx="165" cy="88" r="12"/><circle cx="225" cy="88" r="12"/><circle cx="285" cy="88" r="12"/><circle cx="345" cy="88" r="12"/><circle cx="405" cy="88" r="12"/><circle cx="465" cy="88" r="12"/></g>
 <g fill="none" stroke="#168b4b" stroke-width="2.6"><path d="M45 100V187Q45 199 57 199H165Q177 199 177 187V100"/><path d="M105 100V170Q105 182 117 182H285Q297 182 297 170V100" opacity=".7"/><path d="M225 100V152Q225 164 237 164H405Q417 164 417 152V100" opacity=".7"/></g>
@@ -98,14 +87,18 @@
 <g fill="#315f45" font-family="Courier New,monospace" font-size="10" text-anchor="middle"><text x="111" y="143">Π₁₂</text><text x="233" y="143">Π₂₄</text><text x="355" y="143">Π₂₃</text><text x="45" y="38">DATA ANYON</text><text x="165" y="38">ANCILLA</text><text x="285" y="38">ANCILLA</text><text x="405" y="38">OUTPUT</text><text x="255" y="232">MEASURE → TRACK OUTCOME → CORRECT</text></g>
 <path d="M434 184H478m-8-6 8 6-8 6" fill="none" stroke="#168b4b" stroke-width="2"/>
 </svg>
-        <span class="card-index">02 / COMPUTATION</span>
-        <h3>Measurement-only topological computation</h3>
-        <p>Logical operations through measured fusion channels.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">02 / COMPUTATION</span>
+          <h3>Measurement-only topological computation</h3>
+          <p>Logical operations through measured fusion channels.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
 
       <a class="concept" href="research/entanglement/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Four non-Abelian anyons in a device mapped to a fusion tree and a shared total-charge sector">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Four non-Abelian anyons in a device mapped to a fusion tree and a shared total-charge sector">
 <g transform="translate(22 28)" stroke="#315f45" stroke-width="1.4" fill="none">
 <path d="M15 32H245V165H15Z" opacity=".5"/><path d="M42 62 218 62M42 130 218 130M42 62V130M218 62V130"/>
 <path d="M42 62Q130 8 218 62M42 130Q130 184 218 130" stroke="#168b4b" stroke-width="2.4"/>
@@ -119,14 +112,18 @@
 <g fill="#eee5cf" stroke="#315f45" stroke-width="1.2"><circle cx="335" cy="50" r="9"/><circle cx="411" cy="50" r="9"/><circle cx="487" cy="50" r="9"/><circle cx="525" cy="50" r="0"/><circle cx="373" cy="124" r="9"/><circle cx="449" cy="124" r="9"/><circle cx="430" cy="198" r="10"/></g>
 <g fill="#315f45" font-family="Courier New,monospace" font-size="10" text-anchor="middle"><text x="430" y="225">TOTAL CHARGE c</text><text x="430" y="20">FUSION TREE</text><text x="335" y="54">a</text><text x="411" y="54">a</text><text x="487" y="54">a</text><text x="373" y="128">b</text><text x="449" y="128">d</text><text x="430" y="202">c</text></g>
 </svg>
-        <span class="card-index">03 / CORRELATIONS</span>
-        <h3>Multipartite topological entanglement</h3>
-        <p>Shared logical correlations across fusion spaces.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">03 / CORRELATIONS</span>
+          <h3>Multipartite topological entanglement</h3>
+          <p>Shared logical correlations across fusion spaces.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
 
       <a class="concept" href="research/qml/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Simplicial complex and persistent topological features feeding a message-passing neural network and quantum circuit">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Simplicial complex and persistent topological features feeding a message-passing neural network and quantum circuit">
 <g transform="translate(18 34)" stroke="#315f45" stroke-width="1.4">
 <path d="M18 138 76 38 136 138Z" fill="#dce8d6"/><path d="M76 38 136 138 194 38Z" fill="#c5dcc8"/><path d="M76 38 194 38 136 138" fill="none"/>
 <path d="M18 138 76 38 136 138 194 38" fill="none" stroke="#168b4b" stroke-width="2"/>
@@ -139,14 +136,18 @@
 <g fill="#315f45" font-family="Courier New,monospace" font-size="9" text-anchor="middle"><text x="377" y="37">ENCODE</text><text x="377" y="95">MESSAGE</text><text x="377" y="153">POOL</text><text x="480" y="94">Q</text><text x="480" y="106">CIRCUIT</text><text x="480" y="132">HYBRID</text></g>
 <path d="M196 165H218m-7-5 7 5-7 5M318 165H347m-7-5 7 5-7 5" stroke="#168b4b" stroke-width="1.7" fill="none"/>
 </svg>
-        <span class="card-index">04 / LEARNING</span>
-        <h3>Topological quantum deep learning</h3>
-        <p>Topological, quantum and categorical approaches to deep architectures.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">04 / LEARNING</span>
+          <h3>Topological quantum deep learning</h3>
+          <p>Topological, quantum and categorical approaches to deep architectures.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
 
       <a class="concept" href="research/photonics/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Topological photonic waveguide lattice with a chiral edge state routing a photon around a missing site and biphoton correlation output">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Topological photonic waveguide lattice with a chiral edge state routing a photon around a missing site and biphoton correlation output">
 <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c8d9c7"/><stop offset=".5" stop-color="#eef0df"/><stop offset="1" stop-color="#9fc5a6"/></linearGradient></defs>
 <g transform="translate(18 30)" stroke="#64806a" stroke-width="1.2" fill="url(#wg)">
 <path d="M15 20H280M15 60H280M15 100H280M15 140H280M15 180H280" stroke-width="7" stroke-linecap="round"/>
@@ -160,14 +161,18 @@
 <g fill="#315f45" font-family="Courier New,monospace" font-size="9"><text x="369" y="18">PAIR CORRELATION</text><text x="369" y="205">SIGNAL / IDLER</text></g>
 <g fill="#168b4b"><circle cx="405" cy="82" r="3"/><circle cx="445" cy="82" r="3"/><circle cx="485" cy="82" r="3"/></g>
 </svg>
-        <span class="card-index">05 / PHOTONICS</span>
-        <h3>Topological quantum photonics</h3>
-        <p>Topological modes, single photons and entangled light.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">05 / PHOTONICS</span>
+          <h3>Topological quantum photonics</h3>
+          <p>Topological modes, single photons and entangled light.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
 
       <a class="concept" href="research/qkd/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Quantum key distribution through a topological photonic lattice, with Alice, Bob, an entangled photon source and authenticated classical communication">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Quantum key distribution through a topological photonic lattice, with Alice, Bob, an entangled photon source and authenticated classical communication">
 <g stroke="#315f45" stroke-width="1.3" fill="#e1eadb"><rect x="12" y="70" width="100" height="112" rx="7"/><rect x="408" y="70" width="100" height="112" rx="7"/><rect x="207" y="14" width="106" height="48" rx="6"/></g>
 <g fill="#315f45" font-family="Courier New,monospace" font-size="10" text-anchor="middle"><text x="62" y="91">ALICE</text><text x="458" y="91">BOB</text><text x="260" y="34">PAIR SOURCE</text><text x="260" y="47">SPDC / QD</text><text x="62" y="151">BASIS</text><text x="62" y="164">ANALYSER</text><text x="458" y="151">SINGLE-PHOTON</text><text x="458" y="164">DETECTORS</text></g>
 <g transform="translate(126 82)" fill="#dce8d6" stroke="#64806a" stroke-width="1.2">
@@ -180,28 +185,42 @@
 <path d="M62 190V218H458V190" fill="none" stroke="#9a8060" stroke-width="1.5" stroke-dasharray="4 4"/>
 <g fill="#315f45" font-family="Courier New,monospace" font-size="9" text-anchor="middle"><text x="260" y="75">TOPOLOGICAL EDGE CHANNEL</text><text x="260" y="235">AUTHENTICATED CLASSICAL SIFTING / TESTING</text><text x="260" y="252">CHANNEL ROBUSTNESS ≠ SECURITY PROOF</text></g>
 </svg>
-        <span class="card-index">06 / COMMUNICATIONS</span>
-        <h3>Topological quantum key distribution</h3>
-        <p>Quantum-secure communication over topological photonic channels.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">06 / COMMUNICATIONS</span>
+          <h3>Topological quantum key distribution</h3>
+          <p>Quantum-secure communication over topological photonic channels.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
 
       <a class="concept" href="research/language/">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Typed quantum language compiler translating fusion and measurement expressions into a verified adaptive measurement schedule">
+        <div class="concept-art">
+<svg viewBox="0 0 520 260" role="img" aria-label="Typed quantum language compiler translating fusion and measurement expressions into a verified adaptive measurement schedule">
 <g stroke="#315f45" stroke-width="1.2" fill="#e1eadb"><rect x="12" y="28" width="128" height="188" rx="5"/><rect x="190" y="28" width="132" height="188" rx="5"/><rect x="372" y="28" width="136" height="188" rx="5"/></g>
 <g fill="#315f45" font-family="Courier New,monospace" font-size="10"><text x="25" y="47">TYPED DSL</text><text x="203" y="47">IR / VALIDATOR</text><text x="385" y="47">DEVICE SCHEDULE</text></g>
 <g fill="none" stroke="#168b4b" stroke-width="1.6"><path d="M27 67H120M27 84H106M27 101H115M27 118H91M27 135H120M27 152H99M27 169H113"/><path d="M204 72H306M204 72V168H306M204 104H306M204 136H306M204 168H306"/><circle cx="222" cy="72" r="4" fill="#168b4b"/><circle cx="280" cy="104" r="4" fill="#168b4b"/><circle cx="240" cy="136" r="4" fill="#168b4b"/><circle cx="292" cy="168" r="4" fill="#168b4b"/><path d="M140 120H188m-7-5 7 5-7 5M322 120H370m-7-5 7 5-7 5"/></g>
 <g fill="#315f45" font-family="Courier New,monospace" font-size="9"><text x="27" y="190">fuse(a,b)</text><text x="204" y="190">type + charge</text><text x="385" y="73">PREPARE</text><text x="385" y="103">MEASURE</text><text x="385" y="133">BRANCH</text><text x="385" y="163">CORRECT</text><text x="385" y="190">EXECUTE / LOG</text></g>
 <path d="M398 80H485M398 110H485M398 140H485M398 170H485" stroke="#168b4b" stroke-width="2" fill="none"/>
 </svg>
-        <span class="card-index">07 / PROGRAMMING</span>
-        <h3>Topological quantum language engineering</h3>
-        <p>Programs for fusion, measurement and adaptive control.</p>
-        <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="concept-body">
+          <span class="card-index">07 / PROGRAMMING</span>
+          <h3>Topological quantum language engineering</h3>
+          <p>Programs for fusion, measurement and adaptive control.</p>
+          <span class="card-open">Explore <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
-    </section>
+        </div>
+      </section>
+    </main>
 
-
+    <footer class="site-footer">
+      <span>© <span id="year">2026</span> τQDhub</span>
+      <a href="mailto:yeqoen@outlook.com">yeqoen@outlook.com</a>
+      <span>Kenya</span>
+    </footer>
+  </div>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
